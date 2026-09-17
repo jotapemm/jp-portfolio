@@ -1,0 +1,311 @@
+/* =========================================================
+   Papel contínuo — o sistema visual do portfólio.
+   Cada token aqui tem um motivo: é papel de impressora
+   matricial, não uma paleta escolhida por gosto.
+   ========================================================= */
+
+:root {
+  /* cor */
+  --papel: #fafaf7;        /* fundo padrão */
+  --banda: #e3e9e1;        /* faixa alternada do formulário contínuo */
+  --tinta: #16191b;        /* texto e faixa escura */
+  --fraca: #5d6560;        /* rótulos — passa 4.5:1 em papel e em banda */
+  --marca: #efe04b;        /* marca-texto. só isso. nunca botão */
+  --marca-tinta: #e3cf34;  /* o traço dobrado no início da marca */
+  --furo: #cbd5c9;         /* furos, serrilha, filetes */
+  --furo-banda: #c2cdbf;
+  --furo-escuro: #39403e;
+  --tinta-clara: #dce2de;  /* texto sobre faixa escura */
+  --fraca-escura: #8e9894; /* rótulo sobre faixa escura */
+
+  /* papel */
+  --trilho: 46px;
+  --furo-raio: 4.5px;
+  --furo-passo: 60px;
+
+  /* medida */
+  --margem-esq: 134px;
+  --margem-dir: 88px;
+  --coluna: 636px;
+  --respiro: 88px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --trilho: 26px;
+    --furo-raio: 3px;
+    --furo-passo: 40px;
+    --margem-esq: 46px;
+    --margem-dir: 20px;
+    --respiro: 44px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fonte-display), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--furo);
+  transition: border-color 160ms ease;
+}
+
+a:hover {
+  border-bottom-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.secao--escura :focus-visible {
+  outline-color: var(--papel);
+}
+
+/* ---------------------------------------------------------
+   A faixa: cada seção é uma dobra do formulário, com o
+   trilho de furos de arraste na margem esquerda.
+   --------------------------------------------------------- */
+
+.secao {
+  position: relative;
+  padding: var(--respiro) var(--margem-dir) var(--respiro) var(--margem-esq);
+}
+
+.secao::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--trilho);
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at calc(var(--trilho) / 2) calc(var(--furo-passo) / 2), var(--furo-local, var(--furo)) 0 var(--furo-raio), transparent calc(var(--furo-raio) + 0.5px)),
+    linear-gradient(180deg, var(--furo-local, var(--furo)) 0 5px, transparent 5px 12px);
+  background-size: var(--trilho) var(--furo-passo), 1px 12px;
+  background-position: 0 0, right 0;
+  background-repeat: repeat-y, repeat-y;
+}
+
+.secao--banda {
+  background: var(--banda);
+  --furo-local: var(--furo-banda);
+}
+
+.secao--escura {
+  background: var(--tinta);
+  color: var(--papel);
+  --furo-local: var(--furo-escuro);
+}
+
+/* A serrilha: a linha picotada da dobra. Usada só onde
+   a dobra significa alguma coisa — nunca como enfeite. */
+.serrilha {
+  height: 1px;
+  margin-left: calc(var(--margem-esq) * -1);
+  background-image: repeating-linear-gradient(90deg, var(--furo) 0 5px, transparent 5px 13px);
+}
+
+/* ---------------------------------------------------------
+   A assinatura: o marca-texto.
+   Uma por seção. Nunca duas.
+   --------------------------------------------------------- */
+
+.marca {
+  position: relative;
+  display: inline-block;
+}
+
+.marca svg {
+  position: absolute;
+  left: -9px;
+  top: 8%;
+  width: calc(100% + 19px);
+  height: 84%;
+  z-index: 0;
+  mix-blend-mode: multiply;
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+}
+
+/* sobre faixa escura o multiply comeria o amarelo */
+.marca--clara svg {
+  mix-blend-mode: normal;
+}
+
+/* e o texto só vira tinta depois que o traço passa por baixo dele,
+   senão fica escuro sobre escuro e some */
+.marca--clara > span {
+  transition: color 300ms ease 240ms;
+}
+
+.marca--clara.marca--vista > span {
+  color: var(--tinta);
+}
+
+.marca > span {
+  position: relative;
+  z-index: 1;
+}
+
+.marca--vista svg {
+  animation: marcar 680ms cubic-bezier(0.2, 0.65, 0.3, 1) forwards;
+}
+
+@keyframes marcar {
+  to {
+    clip-path: polygon(0 0, 103% 0, 100% 100%, 0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marca--vista svg {
+    animation: none;
+    clip-path: polygon(0 0, 103% 0, 100% 100%, 0 100%);
+  }
+  .marca--clara > span {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   Tipografia
+   --------------------------------------------------------- */
+
+.rotulo {
+  font-family: var(--fonte-dados), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.17em;
+  color: var(--fraca);
+  margin: 0;
+}
+
+.secao--escura .rotulo {
+  color: var(--fraca-escura);
+}
+
+.dados {
+  font-family: var(--fonte-dados), ui-monospace, monospace;
+  font-weight: 300;
+}
+
+.prosa {
+  font-family: var(--fonte-texto), Georgia, serif;
+  font-size: 18.5px;
+  font-weight: 380;
+  line-height: 1.62;
+  color: #22282a;
+  margin: 0;
+  max-width: var(--coluna);
+}
+
+.secao--escura .prosa {
+  color: var(--tinta-clara);
+}
+
+.titulo-pagina {
+  margin: 0;
+  font-size: clamp(52px, 11vw, 148px);
+  font-weight: 500;
+  line-height: 0.84;
+  letter-spacing: -0.035em;
+}
+
+.titulo-secao {
+  margin: 0;
+  font-size: clamp(34px, 4.6vw, 58px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+}
+
+.titulo-projeto {
+  margin: 0;
+  font-size: clamp(34px, 3.7vw, 46px);
+  font-weight: 600;
+  letter-spacing: -0.022em;
+}
+
+.frase-marcada {
+  margin: 0;
+  font-size: clamp(25px, 2.7vw, 33px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+}
+
+.codigo {
+  font-family: var(--fonte-dados), ui-monospace, monospace;
+  font-size: 0.82em;
+}
+
+/* alvo de toque mínimo em links de ação */
+.acao {
+  display: inline-block;
+  padding: 12px 0;
+  font-family: var(--fonte-dados), ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+}
+
+/* ---------------------------------------------------------
+   Celular: o menu de seções sai (a página é curta, rola-se),
+   e as colunas lado a lado viram uma só.
+   --------------------------------------------------------- */
+
+.linha-hero {
+  display: flex;
+  gap: 72px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.linha-projeto {
+  display: flex;
+  gap: 80px;
+  align-items: flex-start;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .linha-hero {
+    gap: 30px;
+  }
+  .linha-projeto {
+    gap: 34px;
+  }
+}
+
+.nav-secoes {
+  display: flex;
+  gap: 32px;
+}
+
+@media (max-width: 640px) {
+  .nav-secoes {
+    display: none;
+  }
+}
