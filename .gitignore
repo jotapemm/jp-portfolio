@@ -11,3 +11,6 @@ yarn-error.log*
 .vercel
 *.tsbuildinfo
 next-env.d.ts
+
+# estado local do Impeccable (caminhos desta máquina)
+.impeccable/hook.cache.json
