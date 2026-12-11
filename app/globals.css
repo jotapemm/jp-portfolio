@@ -1,44 +1,36 @@
 /* =========================================================
-   Papel contínuo — o sistema visual do portfólio.
-   Cada token aqui tem um motivo: é papel de impressora
-   matricial, não uma paleta escolhida por gosto.
+   Vazio ilimitado — o sistema visual do portfólio.
+
+   O fundo é vazio; o resto é tinta branca, como num mangá.
+   A abertura é a exceção, pintada como célula de anime: a mão
+   em pele acesa pelas brasas (o laranja só existe ali) e o
+   close dos olhos em malva e ciano. Fora dela, cor só em três
+   lugares: a íris (que empresta o azul ao anel do infinito e
+   ao foco), o céu que aparece por dentro do X, e os quadrados
+   da iPEX.
    ========================================================= */
 
 :root {
-  /* cor */
-  --papel: #fafaf7;        /* fundo padrão */
-  --banda: #e3e9e1;        /* faixa alternada do formulário contínuo */
-  --tinta: #16191b;        /* texto e faixa escura */
-  --fraca: #5d6560;        /* rótulos — passa 4.5:1 em papel e em banda */
-  --marca: #efe04b;        /* marca-texto. só isso. nunca botão */
-  --marca-tinta: #e3cf34;  /* o traço dobrado no início da marca */
-  --furo: #cbd5c9;         /* furos, serrilha, filetes */
-  --furo-banda: #c2cdbf;
-  --furo-escuro: #39403e;
-  --tinta-clara: #dce2de;  /* texto sobre faixa escura */
-  --fraca-escura: #8e9894; /* rótulo sobre faixa escura */
+  --vazio: #05050a;
+  --tinta: #eef0f5;
+  --texto: #c9ccd6;
+  --apagado: #9097a8;
+  --fio: rgb(238 240 245 / 0.2);
+  --seis-olhos: #4fc3ff;
+  --ipex-roxo: #8257f5;
+  --ipex-fundo: #050509;
+  --ipex-papel: #f2f2f7;
 
-  /* papel */
-  --trilho: 46px;
-  --furo-raio: 4.5px;
-  --furo-passo: 60px;
+  --display: var(--fonte-display), Georgia, "Times New Roman", serif;
+  --sans: var(--fonte-texto), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: var(--fonte-dados), ui-monospace, Consolas, monospace;
 
-  /* medida */
-  --margem-esq: 134px;
-  --margem-dir: 88px;
-  --coluna: 636px;
-  --respiro: 88px;
-}
+  --margem: clamp(20px, 5.5vw, 88px);
+  --largura: 1240px;
+  --trilho: 500svh;
+  --borda: 1.5px;
 
-@media (max-width: 900px) {
-  :root {
-    --trilho: 26px;
-    --furo-raio: 3px;
-    --furo-passo: 40px;
-    --margem-esq: 46px;
-    --margem-dir: 20px;
-    --respiro: 44px;
-  }
+  color-scheme: dark;
 }
 
 *,
@@ -48,264 +40,1401 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  background: var(--vazio);
+  color: var(--texto);
+  font-family: var(--sans);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: #393c49 var(--vazio);
+  scrollbar-width: thin;
+  caret-color: var(--seis-olhos);
 }
 
 body {
   margin: 0;
-  background: var(--papel);
-  color: var(--tinta);
-  font-family: var(--fonte-display), system-ui, sans-serif;
+  min-height: 100svh;
+  font-size: 1.0625rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 1px solid var(--furo);
-  transition: border-color 160ms ease;
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+dl,
+dd,
+pre {
+  margin: 0;
 }
 
-a:hover {
-  border-bottom-color: currentColor;
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--tinta);
+  color: var(--vazio);
 }
 
 :focus-visible {
-  outline: 2px solid var(--tinta);
+  outline: 2px solid var(--seis-olhos);
   outline-offset: 3px;
 }
 
-.secao--escura :focus-visible {
-  outline-color: var(--papel);
+a {
+  color: var(--tinta);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgb(238 240 245 / 0.45);
+  text-underline-offset: 0.24em;
+  transition: text-decoration-color 160ms ease-out;
+}
+
+a:hover {
+  text-decoration-color: var(--tinta);
+}
+
+strong {
+  color: var(--tinta);
+  font-weight: 650;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---------------------------------------------------------
-   A faixa: cada seção é uma dobra do formulário, com o
-   trilho de furos de arraste na margem esquerda.
+   O vazio: um canvas fixo atrás de tudo
    --------------------------------------------------------- */
 
-.secao {
-  position: relative;
-  padding: var(--respiro) var(--margem-dir) var(--respiro) var(--margem-esq);
+.vazio {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
-.secao::before {
+main,
+.rodape {
+  position: relative;
+  z-index: 2;
+}
+
+/* o anel do infinito: aparece só enquanto o clique (ou o espaço) segura */
+.anel {
+  --carga: 0;
+  position: fixed;
+  top: -24px;
+  left: -24px;
+  z-index: 70;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}
+
+.segurando .anel {
+  opacity: 1;
+}
+
+.anel svg {
+  display: block;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.anel circle {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.anel-trilho {
+  stroke: rgb(238 240 245 / 0.28);
+}
+
+.anel-carga {
+  stroke: var(--seis-olhos);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--carga));
+}
+
+.segurando,
+.segurando * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------------------------------------------------------
+   Peças pequenas
+   --------------------------------------------------------- */
+
+.seta {
+  display: inline-block;
+  flex: none;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.3em;
+  vertical-align: -0.02em;
+}
+
+.acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-bottom: 5px;
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  transition: background-size 180ms ease-out;
+}
+
+.acao:hover {
+  background-size: 100% 2px;
+}
+
+.acao .seta,
+.chip .seta {
+  margin-left: 0;
+}
+
+.prosa {
+  max-width: 64ch;
+  color: var(--texto);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.codigo {
+  padding: 0.06em 0.32em;
+  color: var(--tinta);
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: rgb(238 240 245 / 0.09);
+}
+
+/* a etiqueta branca no canto do painel, como no quadro de mangá */
+.chip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  max-width: calc(100% - 28px);
+  padding: 9px 12px 10px;
+  color: var(--vazio);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: var(--tinta);
+}
+
+a.chip:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* a caixa de narração: papel branco, letra preta, uma caixa por linha */
+.caixa {
+  color: var(--vazio);
+  background: var(--tinta);
+  padding: 0.04em 0.2em 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* o texto vai por cima das caixas de todas as linhas: sem isso, o fundo da segunda linha
+   é pintado depois da primeira e corta as descendentes dela (o "q", a vírgula) */
+.caixa > span {
+  position: relative;
+}
+
+.pular {
+  position: absolute;
+  top: 12px;
+  left: var(--margem);
+  z-index: 80;
+  padding: 10px 14px;
+  color: var(--vazio);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--tinta);
+  transform: translateY(-180%);
+}
+
+.pular:focus-visible {
+  transform: none;
+}
+
+/* ---------------------------------------------------------
+   Topo
+   --------------------------------------------------------- */
+
+.topo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 20px var(--margem) 18px;
+  border-bottom: 1px solid var(--fio);
+}
+
+.monograma {
+  color: var(--tinta);
+  font-family: var(--display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 62.5;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.topo ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px clamp(16px, 2.6vw, 36px);
+}
+
+.topo nav a {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration-color: transparent;
+}
+
+.topo nav a:hover {
+  text-decoration-color: var(--tinta);
+}
+
+/* ---------------------------------------------------------
+   O domínio: a abertura inteira
+   --------------------------------------------------------- */
+
+.dominio {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* sem movimento (ou sem JS): a abertura vira uma prancha parada, depois do nome */
+.palco-fixo {
+  --desenho: 1;
+  --preenche: 1;
+  --sobe: 1;
+  --olhos: 1;
+  --iris: 1;
+  --sai: 0;
+  position: relative;
+  z-index: 1;
+  order: 2;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.abertura {
+  order: 1;
+}
+
+.palco-trilho {
+  position: relative;
+  z-index: 3;
+  order: 3;
+}
+
+.vivo .palco-fixo {
+  --desenho: 0;
+  --preenche: 0;
+  --sobe: 0;
+  --olhos: 0;
+  --iris: 0;
+  order: 0;
+  position: sticky;
+  top: 0;
+  min-height: 0;
+  margin-bottom: -100svh;
+}
+
+.vivo .abertura,
+.vivo .palco-trilho {
+  order: 0;
+}
+
+.vivo .palco-trilho {
+  height: var(--trilho);
+}
+
+/* o painel dos olhos: um corte de cinema que abre a partir de uma fenda.
+   Fechado, some de vez: uma fenda de 1px parada no meio da tela vira um risco
+   tracejado embaixo do nome. */
+.fenda {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(94vw, 1100px);
+  aspect-ratio: 5 / 2;
+  background: #0b0a10;
+  transform: translate(-50%, -50%);
+  clip-path: inset(calc((1 - var(--olhos)) * (50% - 0.5px)) 0);
+  /* depois que os olhos fecham, a fenda some junto com a mão */
+  opacity: calc(min(1, var(--olhos) * 40) * (1 - var(--sai)));
+}
+
+.fenda::after {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: var(--trilho);
+  inset: 0;
+  border: var(--borda) solid var(--tinta);
   pointer-events: none;
-  background-image:
-    radial-gradient(circle at calc(var(--trilho) / 2) calc(var(--furo-passo) / 2), var(--furo-local, var(--furo)) 0 var(--furo-raio), transparent calc(var(--furo-raio) + 0.5px)),
-    linear-gradient(180deg, var(--furo-local, var(--furo)) 0 5px, transparent 5px 12px);
-  background-size: var(--trilho) var(--furo-passo), 1px 12px;
-  background-position: 0 0, right 0;
-  background-repeat: repeat-y, repeat-y;
 }
 
-.secao--banda {
-  background: var(--banda);
-  --furo-local: var(--furo-banda);
+.olhos-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.secao--escura {
-  background: var(--tinta);
-  color: var(--papel);
-  --furo-local: var(--furo-escuro);
+.iris-viva {
+  opacity: var(--iris);
+  mix-blend-mode: screen;
 }
 
-/* A serrilha: a linha picotada da dobra. Usada só onde
-   a dobra significa alguma coisa — nunca como enfeite. */
-.serrilha {
-  height: 1px;
-  margin-left: calc(var(--margem-esq) * -1);
-  background-image: repeating-linear-gradient(90deg, var(--furo) 0 5px, transparent 5px 13px);
+/* a luz dos Seis Olhos vaza pela pele quando a íris acende */
+.olho-brilho {
+  opacity: var(--iris);
+  mix-blend-mode: screen;
 }
 
-/* ---------------------------------------------------------
-   A assinatura: o marca-texto.
-   Uma por seção. Nunca duas.
-   --------------------------------------------------------- */
-
-.marca {
-  position: relative;
-  display: inline-block;
+.pupila {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(1.3 - 0.5 * var(--iris)));
 }
 
-.marca svg {
+/* a mão: o cruzamento dos dedos (--cx, --cy, frações da largura do desenho)
+   fica no centro da tela. Ela entra pela esquerda, pelo caminho do antebraço. */
+/* a mão em close: o cruzamento dos dedos um pouco à esquerda do centro, entre os olhos */
+.selo {
+  --w: min(86svh, 130vw, 920px);
   position: absolute;
-  left: -9px;
-  top: 8%;
-  width: calc(100% + 19px);
-  height: 84%;
-  z-index: 0;
-  mix-blend-mode: multiply;
-  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  top: calc(50% - var(--w) * var(--cy));
+  left: calc(45% - var(--w) * var(--cx));
+  width: var(--w);
+  aspect-ratio: 600 / 900;
+  transform: translate(
+      calc((1 - var(--sobe)) * -16vw - var(--sai) * 12vw),
+      calc((1 - var(--sobe)) * 70svh + var(--sai) * 90svh)
+    )
+    rotate(calc(var(--sai) * -9deg));
+  will-change: transform;
 }
 
-/* sobre faixa escura o multiply comeria o amarelo */
-.marca--clara svg {
-  mix-blend-mode: normal;
+.selo-camada {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-/* e o texto só vira tinta depois que o traço passa por baixo dele,
-   senão fica escuro sobre escuro e some */
-.marca--clara > span {
-  transition: color 300ms ease 240ms;
+/* o contorno que se desenha primeiro é luz de brasa, não tinta */
+.selo-tracos path {
+  fill: none;
+  stroke: #ffcfae;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--desenho));
 }
 
-.marca--clara.marca--vista > span {
+.selo-tinta {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(calc((1 - var(--preenche)) * 100%) -40% -30% -40%);
+}
+
+.selo-calor {
+  mix-blend-mode: screen;
+}
+
+/* o nome */
+.abertura {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: calc(50% - 2.25rem) 4.5rem minmax(0, 1fr);
+  height: 100svh;
+  min-height: 34rem;
+  padding: 0 var(--margem);
+}
+
+.nome {
+  grid-row: 1;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  color: var(--tinta);
+  font-family: var(--display);
+  /* a linha mais larga, "M. MEDEIROS", mede 5,82em: com 14,5vw ela ocupa 84vw e cabe
+     numa linha em qualquer celular, até em 320px */
+  font-size: clamp(2.75rem, min(14.5vw, 17svh), 10.5rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 62.5;
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+.abertura-pe {
+  grid-row: 3;
+  align-self: start;
+  display: grid;
+  grid-template-columns: minmax(0, 36rem) minmax(0, 19rem);
+  justify-content: space-between;
+  gap: 22px 48px;
+}
+
+.descricao {
+  max-width: 36rem;
+  color: var(--tinta);
+  font-size: clamp(1.125rem, 1.55vw, 1.4375rem);
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.pilha {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--apagado);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pilha-local {
+  margin-top: 10px;
   color: var(--tinta);
 }
 
-.marca > span {
+.pilha a {
+  text-decoration-color: rgb(238 240 245 / 0.4);
+}
+
+/* a iPEX escreve o próprio nome com "i" minúsculo, mesmo em linha de caixa alta */
+.nome-proprio {
+  text-transform: none;
+}
+
+/* ---------------------------------------------------------
+   Seções depois da abertura
+   --------------------------------------------------------- */
+
+/* acima do palco fixo, que ainda ocupa uma tela depois do fim do domínio */
+.secao {
   position: relative;
-  z-index: 1;
+  z-index: 4;
+  padding: clamp(96px, 16svh, 180px) var(--margem) 0;
 }
 
-.marca--vista svg {
-  animation: marcar 680ms cubic-bezier(0.2, 0.65, 0.3, 1) forwards;
+.miolo {
+  max-width: var(--largura);
+  margin: 0 auto;
 }
 
-@keyframes marcar {
-  to {
-    clip-path: polygon(0 0, 103% 0, 100% 100%, 0 100%);
+.titulo-caixa {
+  max-width: 15ch;
+  color: var(--vazio);
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 62.5;
+  line-height: 1.06;
+  letter-spacing: -0.005em;
+}
+
+.trabalho {
+  padding-top: clamp(64px, 12svh, 140px);
+}
+
+.trabalho-sub {
+  display: inline-block;
+  max-width: 34rem;
+  margin-top: 20px;
+  padding: 14px 18px;
+  color: var(--texto);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  background: var(--vazio);
+  border: var(--borda) solid var(--tinta);
+}
+
+/* os painéis de projeto: alternam de lado, e o céu aparece entre eles */
+.paineis {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(110px, 20svh, 240px);
+  margin-top: clamp(80px, 14svh, 160px);
+}
+
+.paineis > li {
+  display: flex;
+}
+
+.paineis > li:nth-child(even) {
+  justify-content: flex-end;
+}
+
+.painel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: min(100%, 54rem);
+  padding: clamp(64px, 6.5vw, 84px) clamp(22px, 4vw, 52px) clamp(64px, 7vw, 92px);
+  background: var(--vazio);
+  border: var(--borda) solid var(--tinta);
+}
+
+.paineis > li:nth-child(even) .painel {
+  width: min(100%, 47rem);
+}
+
+/* a cunha de gravura no canto de cima: riscos paralelos à diagonal, mais juntos e mais
+   grossos perto do canto. É o nanquim dentro do painel, onde a lente do buraco negro
+   não compete com ele */
+.painel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 84px;
+  height: 84px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84' fill='none' stroke='%23eef0f5' stroke-linecap='round'%3E%3Cpath stroke-width='1.5' d='M0 4L4 0M0 9L9 0'/%3E%3Cpath stroke-width='1.2' d='M0 15L15 0M0 22L22 0'/%3E%3Cpath stroke-width='0.95' d='M0 30L30 0M0 39L39 0'/%3E%3Cpath stroke-width='0.75' d='M0 49L49 0M0 60L60 0'/%3E%3Cpath stroke-width='0.55' d='M0 72L72 0'/%3E%3C/svg%3E")
+    no-repeat;
+  pointer-events: none;
+}
+
+.painel-titulo {
+  max-width: 14ch;
+  color: var(--tinta);
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 62.5;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.painel-resumo {
+  max-width: 36ch;
+  margin-top: -6px;
+  color: var(--tinta);
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.painel-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.blocos {
+  display: flex;
+  flex-direction: column;
+}
+
+.blocos > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 6px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--fio);
+}
+
+.blocos dt {
+  padding-top: 4px;
+  color: var(--apagado);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.registro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.registro-linha {
+  padding: 16px 0;
+  overflow-x: auto;
+  color: var(--apagado);
+  font-family: var(--mono);
+  font-size: clamp(0.8125rem, 1.3vw, 1rem);
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+  border-top: 1px solid var(--fio);
+  border-bottom: 1px solid var(--fio);
+  scrollbar-width: thin;
+}
+
+.registro-linha span {
+  padding: 0.08em 0.24em;
+  color: var(--vazio);
+  background: var(--tinta);
+}
+
+.registro figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.registro-aviso,
+.etiquetas {
+  color: var(--apagado);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.painel-nota {
+  max-width: 52ch;
+  color: var(--apagado);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  color: var(--texto);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.numeros strong {
+  font-size: 1rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+
+.etiquetas {
+  padding-top: 16px;
+  border-top: 1px solid var(--fio);
+}
+
+/* a frase de cada projeto quebra a borda de baixo, como legenda de quadrinho */
+.painel-frase {
+  position: absolute;
+  bottom: 0;
+  left: clamp(14px, 3vw, 40px);
+  max-width: calc(100% - 28px);
+  font-family: var(--display);
+  font-size: clamp(1.375rem, 2.6vw, 2.125rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 62.5;
+  line-height: 1.1;
+  transform: translateY(50%);
+}
+
+/* o resto, numa folha só */
+.tambem {
+  width: min(100%, 60rem);
+  margin: clamp(140px, 24svh, 280px) auto 0;
+  padding: clamp(28px, 4vw, 48px) clamp(22px, 4vw, 48px) clamp(14px, 2vw, 24px);
+  background: var(--vazio);
+  border: var(--borda) solid var(--tinta);
+}
+
+.tambem-titulo {
+  margin-bottom: 14px;
+  color: var(--tinta);
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 62.5;
+  line-height: 1;
+}
+
+.tambem-lista li {
+  display: grid;
+  grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px 28px;
+  padding: 18px 0;
+  border-top: 1px solid var(--fio);
+}
+
+.tambem-nome {
+  color: var(--tinta);
+  font-size: 1.1875rem;
+  font-weight: 650;
+  font-variation-settings: "wdth" 90;
+  line-height: 1.3;
+}
+
+.tambem-lista .prosa {
+  font-size: 1rem;
+}
+
+.tambem-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   iPEX — o roxo mora só nos quadrados
+   --------------------------------------------------------- */
+
+.ipex-secao {
+  padding-top: clamp(150px, 28svh, 320px);
+}
+
+.ipex-painel {
+  position: relative;
+  padding: clamp(64px, 7vw, 100px) clamp(22px, 5vw, 72px) clamp(44px, 6vw, 84px);
+  color: var(--ipex-papel);
+  background: var(--ipex-fundo);
+  border: var(--borda) solid var(--tinta);
+}
+
+.ipex-cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px clamp(28px, 4vw, 56px);
+}
+
+.ipex-titulo {
+  font-size: clamp(4.5rem, 12vw, 10rem);
+  font-weight: 400;
+  line-height: 0.9;
+}
+
+.ipex {
+  display: inline-block;
+  color: var(--ipex-papel);
+  font-family: var(--sans);
+  font-weight: 740;
+  font-variation-settings: "wdth" 80;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.ipex-i {
+  position: relative;
+  display: inline-block;
+  width: 0.15em;
+  height: 0.535em;
+  margin-right: 0.055em;
+  background: currentColor;
+}
+
+.ipex-i::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 0.075em);
+  left: 0;
+  width: 0.15em;
+  height: 0.15em;
+  background: var(--ipex-roxo);
+}
+
+.ipex-ponto {
+  display: inline-block;
+  width: 0.15em;
+  height: 0.15em;
+  margin-left: 0.045em;
+  background: var(--ipex-roxo);
+}
+
+.ipex-frase {
+  color: var(--ipex-papel);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 720;
+  font-variation-settings: "wdth" 82;
+  line-height: 1.05;
+}
+
+.ipex-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(36px, 5vw, 72px);
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.ipex-lide {
+  max-width: 36ch;
+  color: var(--ipex-papel);
+  font-size: clamp(1.1875rem, 1.7vw, 1.4375rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.ipex-fundador {
+  max-width: 46ch;
+  margin-top: 16px;
+  color: var(--texto);
+}
+
+.ipex-lab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--fio);
+}
+
+/* o título do laboratório é a primeira frase do bloco, não um rótulo em cima dele */
+.ipex-lab h3 {
+  max-width: 46ch;
+  color: var(--tinta);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.ipex-lab p {
+  max-width: 46ch;
+  color: var(--texto);
+}
+
+.ipex-ir {
+  margin-top: 40px;
+}
+
+.ipex-ir .acao {
+  font-size: 1.0625rem;
+}
+
+.orbitas {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--ipex-papel);
+}
+
+.orbitas rect {
+  fill: var(--ipex-roxo);
+}
+
+.orbitas-rotulos text {
+  fill: var(--ipex-papel);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+/* ---------------------------------------------------------
+   Método
+   --------------------------------------------------------- */
+
+.metodo-lista {
+  margin-top: clamp(36px, 5vw, 56px);
+  background: var(--vazio);
+  border: var(--borda) solid var(--tinta);
+}
+
+.metodo-lista li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px clamp(24px, 4vw, 64px);
+  padding: clamp(26px, 3.5vw, 42px) clamp(22px, 4vw, 48px);
+}
+
+.metodo-lista li + li {
+  border-top: 1px solid var(--fio);
+}
+
+.metodo-lista h3 {
+  color: var(--tinta);
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 62.5;
+  line-height: 1;
+}
+
+/* ---------------------------------------------------------
+   Contato — do outro lado do horizonte, tudo é preto
+   --------------------------------------------------------- */
+
+.contato {
+  padding-top: clamp(180px, 34svh, 360px);
+  padding-bottom: clamp(72px, 12svh, 140px);
+}
+
+.contato-titulo {
+  max-width: 15ch;
+  color: var(--tinta);
+  font-family: var(--display);
+  font-size: clamp(2.75rem, 7vw, 6.5rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 62.5;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.portas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(48px, 7vw, 88px);
+}
+
+.porta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: clamp(24px, 3.5vw, 40px);
+  border: var(--borda) solid var(--tinta);
+}
+
+.porta + .porta {
+  border-left: 0;
+}
+
+.porta h3 {
+  color: var(--apagado);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.porta-link {
+  color: var(--tinta);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.porta-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--texto);
+}
+
+.porta p {
+  max-width: 34ch;
+  color: var(--texto);
+}
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 22px var(--margem) 30px;
+  color: var(--apagado);
+  font-size: 0.8125rem;
+  border-top: 1px solid var(--fio);
+}
+
+/* ---------------------------------------------------------
+   Página de caso
+   --------------------------------------------------------- */
+
+.caso-topo {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px var(--margem) 18px;
+  border-bottom: 1px solid var(--fio);
+}
+
+.caso-topo a:first-child {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration-color: transparent;
+}
+
+.caso-topo a:first-child:hover {
+  text-decoration-color: var(--tinta);
+}
+
+.caso-topo .seta {
+  margin: 0 0.35em 0 0;
+}
+
+.caso-abertura {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 44px);
+  padding: clamp(72px, 14svh, 150px) var(--margem) clamp(40px, 8svh, 90px);
+}
+
+.caso-titulo {
+  color: var(--tinta);
+  font-family: var(--display);
+  font-size: clamp(5rem, 16vw, 13rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 62.5;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.caso-abertura-pe {
+  display: grid;
+  grid-template-columns: minmax(0, 36rem) minmax(0, 22rem);
+  justify-content: space-between;
+  gap: 28px 48px;
+}
+
+.caso-ficha {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 8px 16px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.caso-ficha dt {
+  padding-top: 2px;
+  color: var(--apagado);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.caso-ficha dd {
+  color: var(--tinta);
+}
+
+.caso-secao {
+  padding: clamp(72px, 12svh, 140px) var(--margem) 0;
+}
+
+.caso-folha {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 56px) clamp(22px, 4vw, 56px);
+  background: var(--vazio);
+  border: var(--borda) solid var(--tinta);
+}
+
+.caso-h2 {
+  max-width: 26ch;
+  color: var(--tinta);
+  font-family: var(--display);
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 62.5;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.h2-resto {
+  color: var(--apagado);
+  font-weight: 500;
+}
+
+.caso-lide {
+  max-width: 52ch;
+  margin-top: 18px;
+  color: var(--texto);
+  font-size: 1.125rem;
+}
+
+.diagrama {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 14px;
+  margin: clamp(28px, 4vw, 44px) 0;
+}
+
+.peca {
+  display: flex;
+  flex: 1 1 9.5rem;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 18px;
+  border: 1px solid var(--fio);
+}
+
+.peca--minha {
+  color: var(--vazio);
+  background: var(--tinta);
+  border-color: var(--tinta);
+}
+
+.peca b {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.peca span {
+  color: var(--apagado);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.peca--minha span {
+  color: #3a3d48;
+}
+
+.motores {
+  display: flex;
+  flex: 1 1 9.5rem;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.motores .peca {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: 12px 18px;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+.garantias {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.garantias li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px clamp(24px, 4vw, 64px);
+  padding: clamp(22px, 3vw, 34px) 0;
+  border-top: 1px solid var(--fio);
+}
+
+.garantias h3 {
+  color: var(--tinta);
+  font-family: var(--display);
+  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 62.5;
+  line-height: 1.05;
+}
+
+.rotas-rolagem {
+  margin: clamp(28px, 4vw, 44px) 0;
+  overflow-x: auto;
+}
+
+.rotas {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.rotas th,
+.rotas td {
+  padding: 15px 24px 15px 0;
+  vertical-align: top;
+  border-top: 1px solid var(--fio);
+}
+
+.rotas thead th {
+  padding-top: 0;
+  color: var(--apagado);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-top: 0;
+}
+
+.rotas tbody th {
+  width: 11rem;
+  color: var(--apagado);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rotas td {
+  color: var(--tinta);
+}
+
+.rotas .mono {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+.ressalva {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 28px clamp(28px, 5vw, 72px);
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.ressalva-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ressalva-corpo h3 {
+  color: var(--tinta);
+  font-family: var(--display);
+  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 62.5;
+  line-height: 1.05;
+}
+
+.ressalva-aparte {
+  align-self: start;
+  padding-top: 16px;
+  color: var(--apagado);
+  font-size: 0.9375rem;
+  border-top: 1px solid var(--fio);
+}
+
+.caso-fim {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px 48px;
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: clamp(96px, 18svh, 200px) 0 clamp(64px, 10svh, 110px);
+}
+
+/* ---------------------------------------------------------
+   Telas estreitas
+   --------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .abertura-pe,
+  .caso-abertura-pe,
+  .ipex-grade,
+  .ressalva {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pilha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 16px;
+  }
+
+  .pilha-local {
+    margin-top: 6px;
+  }
+
+  .metodo-lista li,
+  .garantias li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tambem-lista li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tambem-links {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 700px) {
+  .fenda {
+    aspect-ratio: 2 / 1;
+  }
+
+  .abertura {
+    grid-template-rows: calc(50% - 1.75rem) 3.5rem minmax(0, 1fr);
+  }
+
+  .paineis > li:nth-child(even) .painel,
+  .painel {
+    width: 100%;
+  }
+
+  .blocos > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .porta + .porta {
+    border-top: 0;
+    border-left: var(--borda) solid var(--tinta);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .marca--vista svg {
-    animation: none;
-    clip-path: polygon(0 0, 103% 0, 100% 100%, 0 100%);
-  }
-  .marca--clara > span {
-    transition: none;
-  }
-}
-
-/* ---------------------------------------------------------
-   Tipografia
-   --------------------------------------------------------- */
-
-.rotulo {
-  font-family: var(--fonte-dados), ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.17em;
-  color: var(--fraca);
-  margin: 0;
-}
-
-.secao--escura .rotulo {
-  color: var(--fraca-escura);
-}
-
-.dados {
-  font-family: var(--fonte-dados), ui-monospace, monospace;
-  font-weight: 300;
-}
-
-.prosa {
-  font-family: var(--fonte-texto), Georgia, serif;
-  font-size: 18.5px;
-  font-weight: 380;
-  line-height: 1.62;
-  color: #22282a;
-  margin: 0;
-  max-width: var(--coluna);
-}
-
-.secao--escura .prosa {
-  color: var(--tinta-clara);
-}
-
-.titulo-pagina {
-  margin: 0;
-  font-size: clamp(52px, 11vw, 148px);
-  font-weight: 500;
-  line-height: 0.84;
-  letter-spacing: -0.035em;
-}
-
-.titulo-secao {
-  margin: 0;
-  font-size: clamp(34px, 4.6vw, 58px);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.028em;
-}
-
-.titulo-projeto {
-  margin: 0;
-  font-size: clamp(34px, 3.7vw, 46px);
-  font-weight: 600;
-  letter-spacing: -0.022em;
-}
-
-.frase-marcada {
-  margin: 0;
-  font-size: clamp(25px, 2.7vw, 33px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.16;
-}
-
-.codigo {
-  font-family: var(--fonte-dados), ui-monospace, monospace;
-  font-size: 0.82em;
-}
-
-/* alvo de toque mínimo em links de ação */
-.acao {
-  display: inline-block;
-  padding: 12px 0;
-  font-family: var(--fonte-dados), ui-monospace, monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.14em;
-}
-
-/* ---------------------------------------------------------
-   Celular: o menu de seções sai (a página é curta, rola-se),
-   e as colunas lado a lado viram uma só.
-   --------------------------------------------------------- */
-
-.linha-hero {
-  display: flex;
-  gap: 72px;
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
-
-.linha-projeto {
-  display: flex;
-  gap: 80px;
-  align-items: flex-start;
-  margin-top: 6px;
-  flex-wrap: wrap;
-}
-
-@media (max-width: 900px) {
-  .linha-hero {
-    gap: 30px;
-  }
-  .linha-projeto {
-    gap: 34px;
-  }
-}
-
-.nav-secoes {
-  display: flex;
-  gap: 32px;
-}
-
-@media (max-width: 640px) {
-  .nav-secoes {
-    display: none;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
