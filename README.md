@@ -48,7 +48,7 @@ O sistema completo está em [DESIGN.md](DESIGN.md), e o contexto do produto em
 | O tempo de cada etapa da abertura, o segurar, a queda | `components/Vazio.tsx` (o bloco comentado acima de `montar`) |
 | Buraco negro, X, tinta, poeira | `components/vazio-gl.ts` (os shaders) |
 | A mão do selo (pintura) | `components/Selo.tsx` |
-| A mão do selo (forma dos dedos, das costas e da manga) | `components/mao-forma.ts` |
+| A mão do selo (a pose, os dedos, o dorso e a manga) | `components/mao-forma.ts` |
 | O painel dos olhos (pele, cabelo, íris) | `components/Olhos.tsx` |
 | As pálpebras e os cílios abrindo | `components/olho-forma.ts` |
 | O logo e as órbitas da iPEX | `components/Ipex.tsx` |

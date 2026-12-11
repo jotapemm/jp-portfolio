@@ -12,8 +12,8 @@ colors:
   ipex-fundo: "#050509"
   ipex-papel: "#f2f2f7"
   brasa: "#ff8a4a"
-  pele-mao: "#e3936f"
-  sombra-mao: "#a34c39"
+  pele-mao: "#ead9d0"
+  sombra-mao: "#6f5b6d"
   pele-rosto: "#514a5b"
   iris-ciano: "#3cc9d4"
 typography:
@@ -117,7 +117,7 @@ Uma paleta de vazio e tinta, com três acentos que só existem nos lugares a que
 - **Apagado** (apagado): metadados e notas secundárias.
 - **Fio** (fio): divisórias de 1px entre itens de lista.
 - **Papel iPEX** (ipex-papel) e **Fundo iPEX** (ipex-fundo): a superfície da seção da iPEX, nas cores da marca dela.
-- **Pele da Mão** (pele-mao), **Sombra da Mão** (sombra-mao) e **Pele do Rosto** (pele-rosto): os tons de célula da abertura, pintados chapados.
+- **Pele da Mão** (pele-mao), **Sombra da Mão** (sombra-mao) e **Pele do Rosto** (pele-rosto): os tons de célula da abertura, pintados chapados: a mão clara com sombra lilás de borda dura, o rosto malva.
 
 ### Named Rules
 **The Owned Color Rule.** Cada acento tem um dono. Azul é dos Seis Olhos, laranja é das brasas, roxo é da iPEX. Um acento fora do seu dono é bug.

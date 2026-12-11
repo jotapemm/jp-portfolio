@@ -18,7 +18,7 @@ A recruiter or client evaluating João, or a small-business owner meeting iPEX. 
 - Real content only: `content/projetos.ts`, the public repos, the iPEX `MARCA.md` and site.
 - Client code and client data never appear.
 - Bracketed placeholders stay visibly marked as pending.
-- No anime frames ship. The hand seal and the eyes are original SVG drawings, never traced or embedded. They follow the anime's cel look, which João pinned with his MAPPA reference. The X, the ink and space are WebGL.
+- No anime frames ship. The hand seal and the eyes are original SVG drawings, never traced or embedded. They follow the anime's cel look, which João pinned with his MAPPA reference. The hand follows the pose of a line sketch João supplied, redrawn as our own curves; no image of it ships. (Amended 2026-12-11.) The X, the ink and space are WebGL.
 - Reduced motion, keyboard use and missing WebGL still get the whole content.
 
 ## Memorable moment
@@ -38,7 +38,7 @@ OWN-WORLD: Drenched void (#05050a), with white ink (#eef0f5) as the second mater
 - hatching from SVG patterns clipped to each shape;
 - ragged splatter edges;
 - panels ruled in 1.5px white on solid void, each with a white tag chip and a caption box that breaks its bottom rule. The gutters between panels stay open so the fall shows through. (Amended after the build: a hatched gutter competed with the lensing.)
-Six-Eyes blue (#4fc3ff) appears only in the irises, the Infinity ring and focus. iPEX purple (#8257f5) appears only on iPEX's two squares. (Amended 2026-12-11 at João's request, "que se aproximasse mais na arte e no desenho feito pelo studio MAPPA": the opening is painted as an anime cel. The hand gets flat skin, a hard left shadow and a warm rim light. The eyes get mauve skin, a teal-shadowed sclera with a lit crescent, small cyan irises with a sliver glint, and white and blue-grey hair clumps. Ember orange exists only during the seal. The iris glow belongs to the drawing, not to chrome. The domain title was removed. The X interior shows only sky, and the disk appears only after the ink.) Type: Noto Serif Display, condensed black, for names and titles; Archivo for text; JetBrains Mono for labels. No glows, no glass, and no gradients as chrome.
+Six-Eyes blue (#4fc3ff) appears only in the irises, the Infinity ring and focus. iPEX purple (#8257f5) appears only on iPEX's two squares. (Amended 2026-12-11 at João's request, "que se aproximasse mais na arte e no desenho feito pelo studio MAPPA": the opening is painted as an anime cel. The hand gets pale flat skin, hard lilac shadows on the side away from the light, and only a faint ember warmth at its lower edge. (Re-amended the same day, when João asked for the hand "da mesma forma do desenho branco e usando de referencia a foto original do gojo".) The eyes get mauve skin, a teal-shadowed sclera with a lit crescent, small cyan irises with a sliver glint, and white and blue-grey hair clumps. Ember orange exists only during the seal. The iris glow belongs to the drawing, not to chrome. The domain title was removed. The X interior shows only sky, and the disk appears only after the ink.) Type: Noto Serif Display, condensed black, for names and titles; Archivo for text; JetBrains Mono for labels. No glows, no glass, and no gradients as chrome.
 
 STORY:
 1. In the first viewport the visitor learns who João is and what he builds.

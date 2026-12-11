@@ -447,9 +447,9 @@ a.chip:hover {
   transform: scale(calc(1.3 - 0.5 * var(--iris)));
 }
 
-/* a mão: o cruzamento dos dedos (--cx, --cy, frações da largura do desenho)
-   fica no centro da tela. Ela entra pela esquerda, pelo caminho do antebraço. */
-/* a mão em close: o cruzamento dos dedos um pouco à esquerda do centro, entre os olhos */
+/* a mão em close: o ponto em que o indicador cruza por trás do médio (--cx, --cy,
+   frações da largura do desenho) fica um pouco à esquerda do centro, entre os
+   olhos. Ela sobe pela esquerda, pelo caminho do antebraço. */
 .selo {
   --w: min(86svh, 130vw, 920px);
   position: absolute;
@@ -478,7 +478,7 @@ a.chip:hover {
 .selo-tracos path {
   fill: none;
   stroke: #ffcfae;
-  stroke-width: 2.4;
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1;
