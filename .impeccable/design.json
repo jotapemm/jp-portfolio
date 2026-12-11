@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T21:30:00-03:00",
+  "title": "Design System: Vazio ilimitado",
+  "extensions": {
+    "colorMeta": {
+      "vazio": { "role": "neutral", "displayName": "Vazio", "canonical": "oklch(11.8% 0.014 284.1)", "tonalRamp": ["#0b0b0e", "#242529", "#414148", "#606068", "#81818a", "#a4a4ac", "#c8c8cf", "#eeeef3"] },
+      "tinta": { "role": "primary", "displayName": "Tinta Branca", "canonical": "oklch(95.5% 0.007 268.5)", "tonalRamp": ["#0a0b0d", "#242527", "#414245", "#606165", "#818286", "#a3a5a9", "#c8c9cc", "#edeef1"] },
+      "texto": { "role": "neutral", "displayName": "Texto", "canonical": "oklch(84.6% 0.014 272.7)", "tonalRamp": ["#0a0b0e", "#23252a", "#404248", "#5e6169", "#7f828a", "#a2a5ac", "#c7c9cf", "#edeef3"] },
+      "apagado": { "role": "neutral", "displayName": "Apagado", "canonical": "oklch(67.6% 0.026 267.8)", "tonalRamp": ["#090b11", "#21252d", "#3d424d", "#5b6170", "#7c8292", "#9fa5b2", "#c4c9d4", "#ebeef8"] },
+      "fio": { "role": "neutral", "displayName": "Fio", "canonical": "rgb(238 240 245 / 0.2)" },
+      "seis-olhos": { "role": "secondary", "displayName": "Azul dos Seis Olhos", "canonical": "oklch(77.6% 0.134 235.0)", "tonalRamp": ["#000d22", "#002948", "#004971", "#006a9d", "#148dc2", "#5dafdd", "#91d3f9", "#c4f7ff"] },
+      "iris-ciano": { "role": "secondary", "displayName": "Ciano da Íris", "canonical": "oklch(76.8% 0.117 202.8)", "tonalRamp": ["#001116", "#002e35", "#004f57", "#00727c", "#00959f", "#55b6be", "#8ed8de", "#c2fbff"] },
+      "ipex-roxo": { "role": "tertiary", "displayName": "Roxo iPEX", "canonical": "oklch(58.9% 0.224 290.4)", "tonalRamp": ["#100034", "#2a0463", "#472195", "#673ccb", "#8662f3", "#a68eff", "#c9b8ff", "#ede2ff"] },
+      "brasa": { "role": "tertiary", "displayName": "Brasa", "canonical": "oklch(75.1% 0.162 47.3)", "tonalRamp": ["#220000", "#490b00", "#742400", "#a23d00", "#c86122", "#e58b5c", "#ffb58f", "#ffdfc1"] },
+      "ipex-fundo": { "role": "neutral", "displayName": "Fundo iPEX", "canonical": "oklch(11.8% 0.011 284.5)", "tonalRamp": ["#0b0b0d", "#242529", "#414147", "#606067", "#818289", "#a4a4ab", "#c8c8ce", "#eeeef2"] },
+      "ipex-papel": { "role": "neutral", "displayName": "Papel iPEX", "canonical": "oklch(96.3% 0.007 286.3)", "tonalRamp": ["#0b0b0c", "#252527", "#424245", "#616165", "#828286", "#a4a4a8", "#c9c9cc", "#eeeef1"] },
+      "pele-mao": { "role": "neutral", "displayName": "Pele da Mão", "canonical": "oklch(73.6% 0.109 44.8)", "tonalRamp": ["#1c0300", "#3f1704", "#663117", "#904c2d", "#b46e4e", "#d39478", "#f1bca4", "#ffe4d1"] },
+      "sombra-mao": { "role": "neutral", "displayName": "Sombra da Mão", "canonical": "oklch(52.3% 0.120 33.7)", "tonalRamp": ["#1e0100", "#431309", "#6b2c1e", "#964635", "#bb6855", "#d98f7e", "#f6b8a9", "#ffe1d5"] },
+      "pele-rosto": { "role": "neutral", "displayName": "Pele do Rosto", "canonical": "oklch(42.2% 0.029 303.9)", "tonalRamp": ["#0c0a10", "#27232d", "#443f4c", "#645e6e", "#867f90", "#a8a2b1", "#cbc6d3", "#f0ecf7"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "O nome na abertura da página, em duas linhas." },
+      "headline": { "displayName": "Headline", "purpose": "O título de cada painel de projeto." },
+      "title": { "displayName": "Title", "purpose": "Subtítulos e a lista \"também\"." },
+      "body": { "displayName": "Body", "purpose": "Prosa sobre o vazio." },
+      "label": { "displayName": "Label", "purpose": "Chips, etiquetas, registros e a coluna de meta. Só dado real." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "sublinhado", "value": "background-size 180ms ease-out", "purpose": "O sublinhado de tinta engrossa no hover das ações." },
+      { "name": "trilho", "value": "500svh", "purpose": "O comprimento da abertura: a rolagem (ou segurar) avança a cena de 0 a 1." },
+      { "name": "palpebras", "value": "0.55·suave(a/0.42) + 0.45·suave((a−0.58)/0.42)", "purpose": "As pálpebras sobem em dois tempos: entreaberto, pausa, arregalado." }
+    ],
+    "breakpoints": [
+      { "name": "painel-estreito", "value": "700px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ação",
+      "kind": "button",
+      "refersTo": "acao",
+      "description": "O link de texto com sublinhado de tinta; a página não tem botão.",
+      "html": "<a class=\"ds-acao\" href=\"#\">Ver o trabalho</a>",
+      "css": ".ds-acao { display: inline-flex; align-items: center; gap: 0.5em; padding-bottom: 5px; color: var(--tinta, #eef0f5); font-family: Archivo, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.01em; text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat; transition: background-size 180ms ease-out; } .ds-acao:hover { background-size: 100% 2px; } .ds-acao:focus-visible { outline: 2px solid var(--seis-olhos, #4fc3ff); outline-offset: 3px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "A etiqueta de tinta no canto de cima à direita de cada painel.",
+      "html": "<span class=\"ds-chip\">jotapemm/ive</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 0.5em; padding: 9px 12px 10px; color: var(--vazio, #05050a); background: var(--tinta, #eef0f5); font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; line-height: 1.25; }"
+    },
+    {
+      "name": "Painel",
+      "kind": "card",
+      "refersTo": "painel",
+      "description": "O painel de mangá de cada projeto: vazio com régua de tinta, cantos retos, legenda quebrando a borda.",
+      "html": "<article class=\"ds-painel\"><span class=\"ds-painel-chip\">01</span><h3 class=\"ds-painel-titulo\">I.V.E.</h3><p class=\"ds-painel-resumo\">Um resumo curto do projeto, em prosa sobre o vazio.</p><span class=\"ds-painel-caixa\">legenda</span></article>",
+      "css": ".ds-painel { position: relative; display: flex; flex-direction: column; gap: 22px; width: min(100%, 34rem); padding: 64px 28px; background: var(--vazio, #05050a); border: 1.5px solid var(--tinta, #eef0f5); color: var(--texto, #c9ccd6); } .ds-painel-chip { position: absolute; top: 0; right: 0; padding: 9px 12px 10px; background: var(--tinta, #eef0f5); color: var(--vazio, #05050a); font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 0.75rem; } .ds-painel-titulo { margin: 0; color: var(--tinta, #eef0f5); font-family: \"Noto Serif Display\", Georgia, serif; font-variation-settings: \"wdth\" 62.5; font-size: 3rem; font-weight: 700; line-height: 1.06; } .ds-painel-resumo { margin: 0; font-family: Archivo, system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; } .ds-painel-caixa { position: absolute; left: 28px; bottom: -0.8em; padding: 0.04em 0.4em 0.08em; background: var(--tinta, #eef0f5); color: var(--vazio, #05050a); font-family: Archivo, system-ui, sans-serif; font-weight: 600; }"
+    },
+    {
+      "name": "Caixa de legenda",
+      "kind": "custom",
+      "refersTo": "caixa",
+      "description": "Texto no vazio sobre tinta branca, quebrando linha junto com a frase.",
+      "html": "<p class=\"ds-caixa-frase\"><span class=\"ds-caixa\">o vazio não tem fim</span></p>",
+      "css": ".ds-caixa-frase { font-family: \"Noto Serif Display\", Georgia, serif; font-variation-settings: \"wdth\" 62.5; font-size: 2rem; font-weight: 700; line-height: 1.2; } .ds-caixa { color: var(--vazio, #05050a); background: var(--tinta, #eef0f5); padding: 0.04em 0.2em 0.08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }"
+    },
+    {
+      "name": "Pular a abertura",
+      "kind": "nav",
+      "refersTo": "pular",
+      "description": "O atalho de teclado que leva direto aos projetos; só aparece com foco.",
+      "html": "<a class=\"ds-pular\" href=\"#trabalho\">Pular a abertura</a>",
+      "css": ".ds-pular { display: inline-block; padding: 10px 14px; color: var(--vazio, #05050a); background: var(--tinta, #eef0f5); font-family: Archivo, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; text-decoration: none; } .ds-pular:focus-visible { outline: 2px solid var(--seis-olhos, #4fc3ff); outline-offset: 3px; }"
+    },
+    {
+      "name": "Topo",
+      "kind": "nav",
+      "description": "A régua de cima: monograma à esquerda, links à direita com sublinhado de tinta no hover.",
+      "html": "<nav class=\"ds-topo\"><span class=\"ds-topo-marca\">J.P.M.</span><ul><li><a href=\"#\">Trabalho</a></li><li><a href=\"#\">iPEX</a></li><li><a href=\"#\">Contato</a></li></ul></nav>",
+      "css": ".ds-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 18px 0; color: var(--tinta, #eef0f5); } .ds-topo-marca { font-family: \"Noto Serif Display\", Georgia, serif; font-variation-settings: \"wdth\" 62.5; font-size: 1.375rem; font-weight: 800; letter-spacing: 0.04em; } .ds-topo ul { display: flex; gap: 28px; margin: 0; padding: 0; list-style: none; } .ds-topo a { color: inherit; font-family: Archivo, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 180ms ease-out; } .ds-topo a:hover { text-decoration-color: currentColor; } .ds-topo a:focus-visible { outline: 2px solid var(--seis-olhos, #4fc3ff); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A expansão de domínio",
+    "overview": "O site abre como o Vazio Ilimitado do Gojo: o selo da mão, os olhos, e um X rasgado para o espaço. Depois o visitante cai em direção a um buraco negro e encontra cada projeto no caminho. O fundo é vazio absoluto. O segundo material é tinta branca, numa linguagem de mangá: réguas de 1.5px, painéis abertos, caixas de legenda que quebram a borda, respingo. Nada brilha como enfeite. Quando a página precisa de profundidade, ela usa o próprio espaço (WebGL, lente gravitacional), não sombra de interface.\n\nA abertura é a única parte pintada, e segue a célula de anime que o João fixou com a referência do estúdio MAPPA. É desenho original em SVG, sem frame do anime. A mão direita vem pela esquerda com o indicador e o médio cruzados, pintada em pele chapada, sombra dura e uma borda de luz quente das brasas. O close dos olhos tem pele malva, a esclera na sombra da pálpebra, uma meia-lua acesa embaixo da íris ciano e mechas brancas e azul-acinzentadas caindo na diagonal. Fora da abertura, a página volta a ser só vazio e tinta.\n\nO movimento tem três verbos. Tinta: traço que se desenha, hachura que varre, respingo que cresce. Gravidade: tudo acelera para o centro, sem quique. Lente: o céu entorta enquanto a câmera cai.",
+    "keyCharacteristics": [
+      "Vazio #05050a em tela cheia, tinta branca como segundo material.",
+      "Cor rara e com dono: azul só nos Seis Olhos, laranja só nas brasas do selo, roxo só na iPEX.",
+      "Serifada condensada em peso pesado para nomes e títulos, Archivo para prosa, mono para rótulos.",
+      "Cantos retos e réguas finas. Nenhum raio, nenhuma sombra de interface.",
+      "Abertura pintada como célula de anime: cor chapada, sombra dura, traço escuro."
+    ],
+    "rules": [
+      { "name": "The Owned Color Rule", "body": "Cada acento tem um dono. Azul é dos Seis Olhos, laranja é das brasas, roxo é da iPEX. Um acento fora do seu dono é bug.", "section": "colors" },
+      { "name": "The Cel Rule", "body": "A abertura é pintada como célula: um tom base chapado, sombra dura e luz de borda. Degradê de aerógrafo só entra como camada de composição por cima (o calor das brasas, o halo da íris), nunca como volume.", "section": "colors" },
+      { "name": "The Real Data Rule", "body": "Mono só para dado real (stack, repositório, registro). Mono como fantasia é proibido.", "section": "typography" },
+      { "name": "The Space-Is-Depth Rule", "body": "Se precisa parecer mais perto ou mais longe, use o espaço ou a ordem dos planos, nunca uma sombra.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do manter o vazio (#05050a) em tela cheia e usar a tinta branca (#eef0f5) como o segundo material.",
+      "Do dar a cada acento o seu dono: azul só nos Seis Olhos e no foco, laranja só nas brasas do selo, roxo só na iPEX.",
+      "Do pintar a abertura como célula: base chapada, sombra dura, luz de borda e traço escuro com peso variável.",
+      "Do desenhar a mão e os olhos do zero, seguindo a referência do anime sem copiar frame.",
+      "Do manter a prancha parada completa para movimento reduzido, sem JS e sem WebGL."
+    ],
+    "donts": [
+      "Don't colocar frame, captura ou traçado do anime no site.",
+      "Don't usar degradê de aerógrafo como volume na pintura nem como enfeite de interface.",
+      "Don't usar sombra, vidro ou brilho como enfeite de interface. O halo da íris é desenho.",
+      "Don't arredondar cantos nem trocar as réguas de tinta por cartões.",
+      "Don't mostrar o título do domínio na abertura. A referência é estética, não texto.",
+      "Don't deixar o disco de acreção aparecer dentro do X. Ali dentro é só céu."
+    ]
+  }
+}

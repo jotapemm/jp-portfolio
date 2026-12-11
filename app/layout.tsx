@@ -1,21 +1,25 @@
-import type { Metadata } from "next";
-import { Familjen_Grotesk, Newsreader, Azeret_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Noto_Serif_Display, Archivo, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Familjen_Grotesk({
+/** títulos: serifa de alto contraste, condensada como letreiro de mangá */
+const display = Noto_Serif_Display({
   subsets: ["latin"],
+  axes: ["wdth"],
   variable: "--fonte-display",
   display: "swap",
 });
 
-const texto = Newsreader({
+/** texto: a mesma Archivo da iPEX */
+const texto = Archivo({
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  axes: ["wdth"],
   variable: "--fonte-texto",
   display: "swap",
 });
 
-const dados = Azeret_Mono({
+/** dados: arquivo, código, pilha */
+const dados = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--fonte-dados",
   display: "swap",
@@ -24,14 +28,19 @@ const dados = Azeret_Mono({
 export const metadata: Metadata = {
   title: "João Pedro M. Medeiros",
   description:
-    "Automação de dados fiscais e agentes de IA. Python, Next.js e sistemas onde o limite é escrito em código.",
+    "Automação de dados fiscais e agentes de IA. Python, Next.js e sistemas onde o limite é escrito em código. Fundador da iPEX, em abertura.",
   openGraph: {
     title: "João Pedro M. Medeiros",
     description:
-      "Automação de dados fiscais e agentes de IA. Python, Next.js e sistemas onde o limite é escrito em código.",
+      "Automação de dados fiscais e agentes de IA. Python, Next.js e sistemas onde o limite é escrito em código. Fundador da iPEX, em abertura.",
     locale: "pt_BR",
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#05050a",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -39,13 +48,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR" className={`${display.variable} ${texto.variable} ${dados.variable}`}>
-      <body>
-        {/* sem JS o marca-texto aparece pronto, em vez de sumir */}
-        <noscript>
-          <style>{`.marca svg { clip-path: polygon(0 0, 103% 0, 100% 100%, 0 100%) !important; }`}</style>
-        </noscript>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,232 +1,354 @@
-import Marca from "@/components/Marca";
+import Link from "next/link";
+import Vazio from "@/components/Vazio";
+import Selo from "@/components/Selo";
+import Olhos from "@/components/Olhos";
+import Seta from "@/components/Seta";
 import Prosa from "@/components/Prosa";
-import Secao from "@/components/Secao";
-import Serrilha from "@/components/Serrilha";
-import { contato, metodo, projetos, tambem } from "@/content/projetos";
+import { MarcaIpex, Orbitas } from "@/components/Ipex";
+import {
+  contato,
+  ipex,
+  metodo,
+  projetos,
+  tambem,
+  type Projeto,
+} from "@/content/projetos";
 
 const PILHA = [
   "Python · FastAPI",
   "Next.js · TypeScript",
   "Agentes de IA, nuvem e local",
   "SPED · EFD · PIS/COFINS",
+  "CBS/IBS · Reforma Tributária",
   "Hardware",
 ];
 
-export default function Home() {
+const semProtocolo = (url: string) => url.replace(/^https?:\/\//, "");
+
+function Painel({ projeto }: { projeto: Projeto }) {
+  const id = `p-${projeto.slug}`;
   return (
-    <main>
-      <Secao como="header" style={{ padding: "26px var(--margem-dir) 22px var(--margem-esq)", borderBottom: "1px solid var(--tinta)" }}>
-        <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 24, flexWrap: "wrap" }}>
-          <span className="dados" style={{ fontSize: 13, fontWeight: 500, letterSpacing: "0.22em" }}>
-            J.P.M.
-          </span>
-          <nav style={{ display: "flex", gap: 32, alignItems: "baseline" }}>
-            <span className="nav-secoes">
-              <a className="rotulo" href="#trabalho" style={{ borderBottom: "none" }}>TRABALHO</a>
-              <a className="rotulo" href="#metodo" style={{ borderBottom: "none" }}>COMO EU TRABALHO</a>
-              <a className="rotulo" href="#contato" style={{ borderBottom: "none" }}>CONTATO</a>
-            </span>
-            <a className="rotulo" href={contato.github} style={{ borderBottom: "none", color: "var(--tinta)" }}>
-              GITHUB ↗
-            </a>
-          </nav>
-        </div>
-      </Secao>
+    <article className="painel" aria-labelledby={id}>
+      <h3 id={id} className="painel-titulo">
+        {projeto.titulo}
+      </h3>
+      <p className="painel-resumo">{projeto.resumo}</p>
 
-      {/* ---------------------------------------------- HERO */}
-      <Secao style={{ display: "flex", flexDirection: "column", gap: 52 }}>
-        <p className="rotulo">{contato.cidade.toUpperCase()} · ABERTO A PROPOSTAS</p>
-        <h1 className="titulo-pagina">
-          João Pedro
-          <br />
-          M. Medeiros
-        </h1>
-        <div className="linha-hero">
-          <p
-            className="prosa"
-            style={{ width: 592, maxWidth: "100%", fontSize: "clamp(19px, 2vw, 25px)", fontWeight: 350, lineHeight: 1.46 }}
-          >
-            Faço automação de dados fiscais e agentes de IA para um escritório de recuperação
-            tributária. É um lugar onde errar custa dinheiro de verdade — então todo passo é
-            testado, e todo passo fica registrado.
-          </p>
-          <ul
-            className="dados"
-            style={{ margin: "8px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 9, fontSize: 12, color: "var(--fraca)" }}
-          >
-            {PILHA.map((linha) => (
-              <li key={linha}>{linha}</li>
-            ))}
-          </ul>
-        </div>
-      </Secao>
+      {projeto.repo ? (
+        <a className="chip" href={projeto.repo} aria-label={`Código no GitHub: ${semProtocolo(projeto.repo)}`}>
+          {semProtocolo(projeto.repo)}
+          <Seta />
+        </a>
+      ) : (
+        <span className="chip">sem repositório público</span>
+      )}
 
-      {/* ------------------------------------- A LINHA DO ARQUIVO */}
-      <Secao fundo="escura" style={{ display: "flex", flexDirection: "column", gap: 34, overflow: "hidden" }}>
-        <p className="rotulo">UMA LINHA DE UM ARQUIVO QUE EU LEIO TODO DIA</p>
-        <p className="dados" style={{ margin: 0, fontSize: "clamp(15px, 1.7vw, 21px)", whiteSpace: "nowrap" }}>
-          <Marca traco="curto" clara>
-            |M200|
-          </Marca>
-          0000001250,00|0,00|0,00|0,00|0000001250,00|0,00|
-        </p>
-        <Prosa style={{ maxWidth: 660 }}>
-          {"M200 é a consolidação do PIS do mês. Um arquivo EFD tem centenas de milhares de linhas como essa, e a diferença entre pagar certo e pagar a mais está em algumas poucas. Meu trabalho é escrever o código que acha essas poucas — e provar, três meses depois, qual achou o quê."}
-        </Prosa>
-        <p className="rotulo" style={{ fontSize: 10.5, lineHeight: 1.6 }}>
-          VALORES ILUSTRATIVOS. NENHUM DADO DE CLIENTE APARECE NESTE SITE.
-        </p>
-      </Secao>
+      <div className="painel-corpo">
+        {projeto.paragrafos?.map((paragrafo) => (
+          <Prosa key={paragrafo.slice(0, 32)}>{paragrafo}</Prosa>
+        ))}
 
-      {/* ---------------------------------------------- TRABALHO */}
-      <Secao id="trabalho" style={{ paddingBottom: 12, display: "flex", flexDirection: "column", gap: 26 }}>
-        <Serrilha />
-        <p className="rotulo" style={{ marginTop: 16 }}>TRABALHO SELECIONADO</p>
-        <h2 className="titulo-secao" style={{ maxWidth: 840 }}>
-          Três coisas que eu construí — e ainda mantenho.
-        </h2>
-      </Secao>
-
-      {projetos.map((projeto) => (
-        <Secao key={projeto.slug} como="article" fundo={projeto.fundo} style={{ paddingTop: 72, paddingBottom: 76, display: "flex", flexDirection: "column", gap: 30 }}>
-          <p className="rotulo">{projeto.etiquetas.join(" · ").toUpperCase()}</p>
-
-          <div style={{ display: "flex", alignItems: "baseline", gap: 28, flexWrap: "wrap" }}>
-            <h3 className="titulo-projeto">{projeto.titulo}</h3>
-            <p
-              className="prosa"
-              style={{ fontStyle: "italic", fontSize: "clamp(18px, 1.8vw, 22px)", fontWeight: 350, color: "#3a423f" }}
-            >
-              {projeto.resumo}
-            </p>
-          </div>
-
-          <div className="linha-projeto">
-            <div style={{ width: "var(--coluna)", maxWidth: "100%", display: "flex", flexDirection: "column", gap: 22 }}>
-              <p className="frase-marcada">
-                <Marca traco={projeto.traco}>{projeto.marca}</Marca>
-              </p>
-
-              {projeto.paragrafos?.map((paragrafo) => (
-                <Prosa key={paragrafo.slice(0, 24)}>{paragrafo}</Prosa>
-              ))}
-
-              {projeto.blocos?.map((bloco) => (
-                <div key={bloco.rotulo} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                  <p className="rotulo" style={{ fontSize: 10.5 }}>{bloco.rotulo}</p>
+        {projeto.blocos ? (
+          <dl className="blocos">
+            {projeto.blocos.map((bloco) => (
+              <div key={bloco.rotulo}>
+                <dt>{bloco.rotulo}</dt>
+                <dd>
                   <Prosa>{bloco.texto}</Prosa>
-                </div>
-              ))}
-
-              <div style={{ display: "flex", gap: 28, flexWrap: "wrap" }}>
-                {projeto.caso ? <a className="acao" href={projeto.caso}>LER O CASO INTEIRO →</a> : null}
-                {projeto.repo ? <a className="acao" href={projeto.repo}>VER NO GITHUB ↗</a> : null}
+                </dd>
               </div>
-            </div>
+            ))}
+          </dl>
+        ) : null}
 
-            <div style={{ flexGrow: 1, minWidth: 240, display: "flex", flexDirection: "column", gap: 20, paddingTop: 6, borderTop: "1px solid var(--tinta)" }}>
-              {projeto.numeros?.map((numero) => (
-                <div key={numero.rotulo} style={{ display: "flex", flexDirection: "column", paddingTop: 14 }}>
-                  <span className="dados" style={{ fontSize: 40, fontWeight: 400, letterSpacing: "-0.04em" }}>
-                    {numero.valor}
-                  </span>
-                  <span className="rotulo" style={{ fontSize: 11, lineHeight: 1.5, whiteSpace: "pre-line" }}>
-                    {numero.rotulo}
-                  </span>
-                </div>
-              ))}
+        {projeto.trecho ? (
+          <figure className="registro">
+            <pre className="registro-linha" tabIndex={0} aria-label="Uma linha de um arquivo EFD">
+              <span>{projeto.trecho.registro}</span>
+              {projeto.trecho.resto}
+            </pre>
+            <figcaption>
+              <Prosa>{projeto.trecho.legenda}</Prosa>
+              <p className="registro-aviso">{projeto.trecho.aviso}</p>
+            </figcaption>
+          </figure>
+        ) : null}
 
-              {projeto.nota ? (
-                <>
-                  <p className="dados" style={{ margin: "14px 0 0", fontSize: 11, lineHeight: 1.75, color: "#3a423f" }}>
-                    {projeto.nota}
-                  </p>
-                  <p className="rotulo">SEM REPOSITÓRIO PÚBLICO</p>
-                </>
-              ) : null}
-            </div>
-          </div>
-        </Secao>
-      ))}
+        {projeto.nota ? <p className="painel-nota">{projeto.nota}</p> : null}
+      </div>
 
-      {/* ---------------------------------------------- TAMBÉM */}
-      <Secao fundo="banda" style={{ paddingTop: 56, paddingBottom: 58, display: "flex", flexDirection: "column", gap: 22 }}>
-        <p className="rotulo">TAMBÉM</p>
-        <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
-          {tambem.map((item, i) => (
-            <li
-              key={item.titulo}
-              style={{
-                display: "flex",
-                gap: 32,
-                alignItems: "baseline",
-                flexWrap: "wrap",
-                padding: "15px 0",
-                borderTop: "1px solid var(--furo-banda)",
-                borderBottom: i === tambem.length - 1 ? "1px solid var(--furo-banda)" : undefined,
-              }}
-            >
-              <span style={{ width: 210, flexShrink: 0, fontSize: 21, fontWeight: 600, letterSpacing: "-0.01em" }}>
-                {item.titulo}
-              </span>
-              <span className="prosa" style={{ fontSize: 18 }}>{item.texto}</span>
+      {projeto.numeros ? (
+        <ul className="numeros">
+          {projeto.numeros.map((numero) => (
+            <li key={numero.rotulo}>
+              <strong>{numero.valor}</strong> {numero.rotulo}
             </li>
           ))}
         </ul>
-      </Secao>
+      ) : null}
 
-      {/* ---------------------------------------------- MÉTODO */}
-      <Secao id="metodo" style={{ display: "flex", flexDirection: "column", gap: 46 }}>
-        <h2 className="titulo-secao">Como eu trabalho</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 44 }}>
-          {metodo.map((item) => (
-            <div key={item.titulo} style={{ display: "flex", flexDirection: "column", gap: 12, paddingTop: 18, borderTop: "1px solid var(--tinta)" }}>
-              <h3 style={{ margin: 0, fontSize: 26, fontWeight: 600, letterSpacing: "-0.018em" }}>{item.titulo}</h3>
-              <Prosa style={{ fontSize: 17.5 }}>{item.texto}</Prosa>
+      {projeto.caso || projeto.site ? (
+        <div className="acoes">
+          {projeto.caso ? (
+            <Link className="acao" href={projeto.caso}>
+              Ler o caso inteiro
+              <Seta dir="direita" />
+            </Link>
+          ) : null}
+          {projeto.site ? (
+            <a className="acao" href={projeto.site}>
+              Abrir o sistema
+              <Seta />
+            </a>
+          ) : null}
+        </div>
+      ) : null}
+
+      <p className="etiquetas">{projeto.etiquetas.join(" · ")}</p>
+
+      <p className="painel-frase">
+        <span className="caixa">
+          <span>{projeto.marca}</span>
+        </span>
+      </p>
+    </article>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <Vazio modo="inicio" />
+      <a className="pular" href="#trabalho">
+        Pular a abertura
+      </a>
+
+      <header className="topo">
+        <Link className="monograma" href="/" aria-label="João Pedro M. Medeiros, início">
+          J.P.M.
+        </Link>
+        <nav aria-label="Seções">
+          <ul>
+            <li>
+              <a href="#trabalho">Trabalho</a>
+            </li>
+            <li>
+              <a href="#ipex">iPEX</a>
+            </li>
+            <li>
+              <a href="#contato">Contato</a>
+            </li>
+            <li>
+              <a href={contato.github}>
+                GitHub
+                <Seta />
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        {/* ---------------------------------------------- O DOMÍNIO */}
+        <div className="dominio">
+          <div className="palco-fixo" aria-hidden="true">
+            <div className="fenda">
+              <Olhos />
             </div>
-          ))}
-        </div>
-      </Secao>
+            <Selo />
+          </div>
 
-      {/* ---------------------------------------------- CONTATO */}
-      <Secao como="footer" id="contato" style={{ paddingTop: 0, paddingBottom: 44, display: "flex", flexDirection: "column" }}>
-        <Serrilha />
-        <p className="dados" style={{ margin: "18px 0 0", fontSize: 12, letterSpacing: "0.14em", color: "var(--fraca)" }}>
-          |9999|&nbsp;&nbsp;FIM DO ARQUIVO
+          <section className="abertura" aria-labelledby="nome">
+            <h1 id="nome" className="nome">
+              <span>João Pedro</span> <span>M. Medeiros</span>
+            </h1>
+            <div className="abertura-pe">
+              <p className="descricao">
+                Faço automação de dados fiscais e agentes de IA para um escritório de recuperação
+                tributária. É um lugar onde errar custa dinheiro de verdade — então todo passo é
+                testado, e todo passo fica registrado.
+              </p>
+              <ul className="pilha">
+                {PILHA.map((linha) => (
+                  <li key={linha}>{linha}</li>
+                ))}
+                <li className="pilha-local">{contato.cidade} · aberto a propostas</li>
+                <li>
+                  <a href="#ipex">
+                    Fundador da <span className="nome-proprio">iPEX</span> · em abertura
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <div className="palco-trilho" />
+        </div>
+
+        {/* ---------------------------------------------- TRABALHO */}
+        <section id="trabalho" className="secao trabalho" aria-labelledby="t-trabalho">
+          <div className="miolo">
+            <h2 id="t-trabalho" className="titulo-caixa">
+              <span className="caixa">
+                <span>Aqui dentro, só coisa que roda.</span>
+              </span>
+            </h2>
+            <p className="trabalho-sub">
+              Projetos meus, com código público quando dá e com o motivo quando não dá.
+            </p>
+
+            <ul className="paineis">
+              {projetos.map((projeto) => (
+                <li key={projeto.slug}>
+                  <Painel projeto={projeto} />
+                </li>
+              ))}
+            </ul>
+
+            <section className="tambem" aria-labelledby="t-tambem">
+              <h3 id="t-tambem" className="tambem-titulo">
+                Também
+              </h3>
+              <ul className="tambem-lista">
+                {tambem.map((item) => (
+                  <li key={item.titulo}>
+                    <p className="tambem-nome">{item.titulo}</p>
+                    <Prosa>{item.texto}</Prosa>
+                    <p className="tambem-links">
+                      {item.site ? (
+                        <a href={item.site}>
+                          {semProtocolo(item.site)}
+                          <Seta />
+                        </a>
+                      ) : null}
+                      {item.repo ? (
+                        <a href={item.repo}>
+                          {semProtocolo(item.repo).replace("github.com/", "")}
+                          <Seta />
+                        </a>
+                      ) : null}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        {/* ---------------------------------------------- iPEX */}
+        <section id="ipex" className="secao ipex-secao" aria-labelledby="t-ipex">
+          <div className="miolo">
+            <div className="ipex-painel">
+              <span className="chip">em abertura</span>
+              <div className="ipex-cabeca">
+                <h2 id="t-ipex" className="ipex-titulo">
+                  <MarcaIpex />
+                </h2>
+                <p className="ipex-frase">{ipex.frase}</p>
+              </div>
+
+              <div className="ipex-grade">
+                <div>
+                  <p className="ipex-lide">{ipex.descricao}</p>
+                  <p className="ipex-fundador">
+                    Sou o fundador. A empresa está em abertura, e o primeiro produto já está no
+                    laboratório.
+                  </p>
+
+                  <div className="ipex-lab">
+                    <h3>
+                      No laboratório: {ipex.laboratorio.produto}, {ipex.laboratorio.estado}.
+                    </h3>
+                    <p>{ipex.laboratorio.texto}</p>
+                    <Link className="acao" href="/trabalho/ive">
+                      Ver o I.V.E. por dentro
+                      <Seta dir="direita" />
+                    </Link>
+                  </div>
+
+                  <p className="ipex-ir">
+                    <a className="acao" href={ipex.site}>
+                      Conhecer a iPEX em {ipex.enderecoVisivel}
+                      <Seta />
+                    </a>
+                  </p>
+                </div>
+
+                <Orbitas />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------------------------------------------- MÉTODO */}
+        <section id="metodo" className="secao" aria-labelledby="t-metodo">
+          <div className="miolo">
+            <h2 id="t-metodo" className="titulo-caixa">
+              <span className="caixa">
+                <span>Como eu trabalho</span>
+              </span>
+            </h2>
+            <ul className="metodo-lista">
+              {metodo.map((item) => (
+                <li key={item.titulo}>
+                  <h3>{item.titulo}</h3>
+                  <Prosa>{item.texto}</Prosa>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ---------------------------------------------- CONTATO */}
+        <section id="contato" className="secao contato" aria-labelledby="t-contato">
+          <div className="miolo">
+            <h2 id="t-contato" className="contato-titulo">
+              Se tu tem um processo que ainda roda na mão, me chama.
+            </h2>
+
+            <div className="portas">
+              <div className="porta">
+                <h3>Falar comigo</h3>
+                <a className="porta-link" href={`mailto:${contato.email}`}>
+                  {contato.email}
+                </a>
+                <ul className="porta-lista">
+                  <li>
+                    <a href={contato.linkedin}>
+                      LinkedIn
+                      <Seta />
+                    </a>
+                  </li>
+                  <li>
+                    <a href={contato.github}>
+                      github.com/jotapemm
+                      <Seta />
+                    </a>
+                  </li>
+                  <li>{contato.cidade}</li>
+                </ul>
+              </div>
+
+              <div className="porta">
+                <h3>Contratar a iPEX</h3>
+                <a className="porta-link" href={ipex.site}>
+                  {ipex.enderecoVisivel}
+                  <Seta />
+                </a>
+                <p>Automações, sistemas web e aplicativos sob medida para empresas.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="rodape">
+        <p>
+          Este site é um dos projetos — código em{" "}
+          <a href="https://github.com/jotapemm/jp-portfolio">github.com/jotapemm/jp-portfolio</a>
         </p>
-
-        <h2 className="titulo-secao" style={{ margin: "52px 0 0", maxWidth: 900 }}>
-          Se tu tem um processo que ainda roda na mão, me chama.
-        </h2>
-
-        <div style={{ marginTop: 56, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 44 }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10, paddingTop: 14, borderTop: "1px solid var(--tinta)" }}>
-            <p className="rotulo" style={{ fontSize: 10.5 }}>E-MAIL</p>
-            <a href={`mailto:${contato.email}`} style={{ fontSize: 22, fontWeight: 500, alignSelf: "flex-start" }}>
-              {contato.email}
-            </a>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10, paddingTop: 14, borderTop: "1px solid var(--tinta)" }}>
-            <p className="rotulo" style={{ fontSize: 10.5 }}>CÓDIGO</p>
-            <a href={contato.github} style={{ fontSize: 22, fontWeight: 500, alignSelf: "flex-start" }}>
-              github.com/jotapemm
-            </a>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10, paddingTop: 14, borderTop: "1px solid var(--tinta)" }}>
-            <p className="rotulo" style={{ fontSize: 10.5 }}>ONDE</p>
-            <span style={{ fontSize: 22, fontWeight: 500 }}>{contato.cidade}</span>
-            <span className="rotulo" style={{ fontSize: 11.5 }}>{contato.linkedin}</span>
-          </div>
-        </div>
-
-        <div
-          className="rotulo"
-          style={{ marginTop: 72, paddingTop: 18, borderTop: "1px solid var(--furo)", display: "flex", justifyContent: "space-between", gap: 24, flexWrap: "wrap", fontSize: 10.5 }}
-        >
-          <span>ESTE SITE É UM DOS PROJETOS — CÓDIGO EM GITHUB.COM/JOTAPEMM/JP-PORTFOLIO</span>
-          <span>2026</span>
-        </div>
-      </Secao>
-    </main>
+        <p>2026</p>
+      </footer>
+    </>
   );
 }
