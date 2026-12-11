@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T21:30:00-03:00",
+  "generatedAt": "2026-12-11T23:30:00-03:00",
   "title": "Design System: Vazio ilimitado",
   "extensions": {
     "colorMeta": {
@@ -15,8 +15,8 @@
       "brasa": { "role": "tertiary", "displayName": "Brasa", "canonical": "oklch(75.1% 0.162 47.3)", "tonalRamp": ["#220000", "#490b00", "#742400", "#a23d00", "#c86122", "#e58b5c", "#ffb58f", "#ffdfc1"] },
       "ipex-fundo": { "role": "neutral", "displayName": "Fundo iPEX", "canonical": "oklch(11.8% 0.011 284.5)", "tonalRamp": ["#0b0b0d", "#242529", "#414147", "#606067", "#818289", "#a4a4ab", "#c8c8ce", "#eeeef2"] },
       "ipex-papel": { "role": "neutral", "displayName": "Papel iPEX", "canonical": "oklch(96.3% 0.007 286.3)", "tonalRamp": ["#0b0b0c", "#252527", "#424245", "#616165", "#828286", "#a4a4a8", "#c9c9cc", "#eeeef1"] },
-      "pele-mao": { "role": "neutral", "displayName": "Pele da Mão", "canonical": "oklch(73.6% 0.109 44.8)", "tonalRamp": ["#1c0300", "#3f1704", "#663117", "#904c2d", "#b46e4e", "#d39478", "#f1bca4", "#ffe4d1"] },
-      "sombra-mao": { "role": "neutral", "displayName": "Sombra da Mão", "canonical": "oklch(52.3% 0.120 33.7)", "tonalRamp": ["#1e0100", "#431309", "#6b2c1e", "#964635", "#bb6855", "#d98f7e", "#f6b8a9", "#ffe1d5"] },
+      "pele-mao": { "role": "neutral", "displayName": "Pele da Mão", "canonical": "oklch(89.7% 0.022 49.9)", "tonalRamp": ["#130804", "#2e221b", "#4c3e37", "#6c5e56", "#8e7f77", "#b2a199", "#d6c5bc", "#fceae1"] },
+      "sombra-mao": { "role": "neutral", "displayName": "Sombra da Mão", "canonical": "oklch(49.7% 0.038 329.4)", "tonalRamp": ["#140513", "#2f1e2e", "#4d3b4c", "#6e5a6c", "#907b8e", "#b39db1", "#d7c0d5", "#fde6fb"] },
       "pele-rosto": { "role": "neutral", "displayName": "Pele do Rosto", "canonical": "oklch(42.2% 0.029 303.9)", "tonalRamp": ["#0c0a10", "#27232d", "#443f4c", "#645e6e", "#867f90", "#a8a2b1", "#cbc6d3", "#f0ecf7"] }
     },
     "typographyMeta": {
