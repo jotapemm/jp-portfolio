@@ -140,8 +140,8 @@ export const metodo = [
 
 /** Preencher antes de publicar. */
 export const contato = {
-  cidade: "[Cidade]/RS",
-  email: "[seu e-mail]",
+  cidade: "Foz do iguaçu/PR",
+  email: "jp25092006@gmail.com",
   github: "https://github.com/jotapemm",
-  linkedin: "[seu LinkedIn]",
+  linkedin: "https://www.linkedin.com/in/jo%C3%A3o-pedro-8902102b8",
 };
