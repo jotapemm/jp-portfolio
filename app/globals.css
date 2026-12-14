@@ -2,12 +2,9 @@
    Vazio ilimitado — o sistema visual do portfólio.
 
    O fundo é vazio; o resto é tinta branca, como num mangá.
-   A abertura é a exceção, pintada como célula de anime: a mão
-   em pele acesa pelas brasas (o laranja só existe ali) e o
-   close dos olhos em malva e ciano. Fora dela, cor só em três
-   lugares: a íris (que empresta o azul ao anel do infinito e
-   ao foco), o céu que aparece por dentro do X, e os quadrados
-   da iPEX.
+   Cor só em três lugares: o azul dos Seis Olhos (no anel do
+   Infinito e no foco), o céu que aparece por dentro do X, e
+   os quadrados da iPEX.
    ========================================================= */
 
 :root {
@@ -27,7 +24,7 @@
 
   --margem: clamp(20px, 5.5vw, 88px);
   --largura: 1240px;
-  --trilho: 500svh;
+  --trilho: 300svh;
   --borda: 1.5px;
 
   color-scheme: dark;
@@ -347,152 +344,12 @@ a.chip:hover {
 
 .dominio {
   position: relative;
-  display: flex;
-  flex-direction: column;
 }
 
-/* sem movimento (ou sem JS): a abertura vira uma prancha parada, depois do nome */
-.palco-fixo {
-  --desenho: 1;
-  --preenche: 1;
-  --sobe: 1;
-  --olhos: 1;
-  --iris: 1;
-  --sai: 0;
-  position: relative;
-  z-index: 1;
-  order: 2;
-  height: 100svh;
-  min-height: 34rem;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.abertura {
-  order: 1;
-}
-
-.palco-trilho {
-  position: relative;
-  z-index: 3;
-  order: 3;
-}
-
-.vivo .palco-fixo {
-  --desenho: 0;
-  --preenche: 0;
-  --sobe: 0;
-  --olhos: 0;
-  --iris: 0;
-  order: 0;
-  position: sticky;
-  top: 0;
-  min-height: 0;
-  margin-bottom: -100svh;
-}
-
-.vivo .abertura,
-.vivo .palco-trilho {
-  order: 0;
-}
-
+/* a abertura é o nome; o trilho depois dele é a rolagem que abre o X.
+   Sem movimento (ou sem JS), o trilho some e o nome vai direto para o trabalho. */
 .vivo .palco-trilho {
   height: var(--trilho);
-}
-
-/* o painel dos olhos: um corte de cinema que abre a partir de uma fenda.
-   Fechado, some de vez: uma fenda de 1px parada no meio da tela vira um risco
-   tracejado embaixo do nome. */
-.fenda {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(94vw, 1100px);
-  aspect-ratio: 5 / 2;
-  background: #0b0a10;
-  transform: translate(-50%, -50%);
-  clip-path: inset(calc((1 - var(--olhos)) * (50% - 0.5px)) 0);
-  /* depois que os olhos fecham, a fenda some junto com a mão */
-  opacity: calc(min(1, var(--olhos) * 40) * (1 - var(--sai)));
-}
-
-.fenda::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: var(--borda) solid var(--tinta);
-  pointer-events: none;
-}
-
-.olhos-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.iris-viva {
-  opacity: var(--iris);
-  mix-blend-mode: screen;
-}
-
-/* a luz dos Seis Olhos vaza pela pele quando a íris acende */
-.olho-brilho {
-  opacity: var(--iris);
-  mix-blend-mode: screen;
-}
-
-.pupila {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(calc(1.3 - 0.5 * var(--iris)));
-}
-
-/* a mão em close: o ponto em que o indicador cruza por trás do médio (--cx, --cy,
-   frações da largura do desenho) fica um pouco à esquerda do centro, entre os
-   olhos. Ela sobe pela esquerda, pelo caminho do antebraço. */
-.selo {
-  --w: min(86svh, 130vw, 920px);
-  position: absolute;
-  top: calc(50% - var(--w) * var(--cy));
-  left: calc(45% - var(--w) * var(--cx));
-  width: var(--w);
-  aspect-ratio: 600 / 900;
-  transform: translate(
-      calc((1 - var(--sobe)) * -16vw - var(--sai) * 12vw),
-      calc((1 - var(--sobe)) * 70svh + var(--sai) * 90svh)
-    )
-    rotate(calc(var(--sai) * -9deg));
-  will-change: transform;
-}
-
-.selo-camada {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* o contorno que se desenha primeiro é luz de brasa, não tinta */
-.selo-tracos path {
-  fill: none;
-  stroke: #ffcfae;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--desenho));
-}
-
-.selo-tinta {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(calc((1 - var(--preenche)) * 100%) -40% -30% -40%);
-}
-
-.selo-calor {
-  mix-blend-mode: screen;
 }
 
 /* o nome */
@@ -570,7 +427,7 @@ a.chip:hover {
    Seções depois da abertura
    --------------------------------------------------------- */
 
-/* acima do palco fixo, que ainda ocupa uma tela depois do fim do domínio */
+/* acima do canvas e do nome */
 .secao {
   position: relative;
   z-index: 4;
@@ -1403,10 +1260,6 @@ a.chip:hover {
 }
 
 @media (max-width: 700px) {
-  .fenda {
-    aspect-ratio: 2 / 1;
-  }
-
   .abertura {
     grid-template-rows: calc(50% - 1.75rem) 3.5rem minmax(0, 1fr);
   }

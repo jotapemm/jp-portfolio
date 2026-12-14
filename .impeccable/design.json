@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T23:30:00-03:00",
+  "generatedAt": "2026-12-14T12:00:00-03:00",
   "title": "Design System: Vazio ilimitado",
   "extensions": {
     "colorMeta": {
@@ -10,14 +10,9 @@
       "apagado": { "role": "neutral", "displayName": "Apagado", "canonical": "oklch(67.6% 0.026 267.8)", "tonalRamp": ["#090b11", "#21252d", "#3d424d", "#5b6170", "#7c8292", "#9fa5b2", "#c4c9d4", "#ebeef8"] },
       "fio": { "role": "neutral", "displayName": "Fio", "canonical": "rgb(238 240 245 / 0.2)" },
       "seis-olhos": { "role": "secondary", "displayName": "Azul dos Seis Olhos", "canonical": "oklch(77.6% 0.134 235.0)", "tonalRamp": ["#000d22", "#002948", "#004971", "#006a9d", "#148dc2", "#5dafdd", "#91d3f9", "#c4f7ff"] },
-      "iris-ciano": { "role": "secondary", "displayName": "Ciano da Íris", "canonical": "oklch(76.8% 0.117 202.8)", "tonalRamp": ["#001116", "#002e35", "#004f57", "#00727c", "#00959f", "#55b6be", "#8ed8de", "#c2fbff"] },
       "ipex-roxo": { "role": "tertiary", "displayName": "Roxo iPEX", "canonical": "oklch(58.9% 0.224 290.4)", "tonalRamp": ["#100034", "#2a0463", "#472195", "#673ccb", "#8662f3", "#a68eff", "#c9b8ff", "#ede2ff"] },
-      "brasa": { "role": "tertiary", "displayName": "Brasa", "canonical": "oklch(75.1% 0.162 47.3)", "tonalRamp": ["#220000", "#490b00", "#742400", "#a23d00", "#c86122", "#e58b5c", "#ffb58f", "#ffdfc1"] },
       "ipex-fundo": { "role": "neutral", "displayName": "Fundo iPEX", "canonical": "oklch(11.8% 0.011 284.5)", "tonalRamp": ["#0b0b0d", "#242529", "#414147", "#606067", "#818289", "#a4a4ab", "#c8c8ce", "#eeeef2"] },
-      "ipex-papel": { "role": "neutral", "displayName": "Papel iPEX", "canonical": "oklch(96.3% 0.007 286.3)", "tonalRamp": ["#0b0b0c", "#252527", "#424245", "#616165", "#828286", "#a4a4a8", "#c9c9cc", "#eeeef1"] },
-      "pele-mao": { "role": "neutral", "displayName": "Pele da Mão", "canonical": "oklch(89.7% 0.022 49.9)", "tonalRamp": ["#130804", "#2e221b", "#4c3e37", "#6c5e56", "#8e7f77", "#b2a199", "#d6c5bc", "#fceae1"] },
-      "sombra-mao": { "role": "neutral", "displayName": "Sombra da Mão", "canonical": "oklch(49.7% 0.038 329.4)", "tonalRamp": ["#140513", "#2f1e2e", "#4d3b4c", "#6e5a6c", "#907b8e", "#b39db1", "#d7c0d5", "#fde6fb"] },
-      "pele-rosto": { "role": "neutral", "displayName": "Pele do Rosto", "canonical": "oklch(42.2% 0.029 303.9)", "tonalRamp": ["#0c0a10", "#27232d", "#443f4c", "#645e6e", "#867f90", "#a8a2b1", "#cbc6d3", "#f0ecf7"] }
+      "ipex-papel": { "role": "neutral", "displayName": "Papel iPEX", "canonical": "oklch(96.3% 0.007 286.3)", "tonalRamp": ["#0b0b0c", "#252527", "#424245", "#616165", "#828286", "#a4a4a8", "#c9c9cc", "#eeeef1"] }
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "O nome na abertura da página, em duas linhas." },
@@ -29,8 +24,7 @@
     "shadows": [],
     "motion": [
       { "name": "sublinhado", "value": "background-size 180ms ease-out", "purpose": "O sublinhado de tinta engrossa no hover das ações." },
-      { "name": "trilho", "value": "500svh", "purpose": "O comprimento da abertura: a rolagem (ou segurar) avança a cena de 0 a 1." },
-      { "name": "palpebras", "value": "0.55·suave(a/0.42) + 0.45·suave((a−0.58)/0.42)", "purpose": "As pálpebras sobem em dois tempos: entreaberto, pausa, arregalado." }
+      { "name": "trilho", "value": "300svh", "purpose": "O comprimento da abertura: a rolagem (ou segurar) avança a cena de 0 a 1, do X nascendo até a tinta recuar." }
     ],
     "breakpoints": [
       { "name": "painel-estreito", "value": "700px" }
@@ -87,31 +81,29 @@
   ],
   "narrative": {
     "northStar": "A expansão de domínio",
-    "overview": "O site abre como o Vazio Ilimitado do Gojo: o selo da mão, os olhos, e um X rasgado para o espaço. Depois o visitante cai em direção a um buraco negro e encontra cada projeto no caminho. O fundo é vazio absoluto. O segundo material é tinta branca, numa linguagem de mangá: réguas de 1.5px, painéis abertos, caixas de legenda que quebram a borda, respingo. Nada brilha como enfeite. Quando a página precisa de profundidade, ela usa o próprio espaço (WebGL, lente gravitacional), não sombra de interface.\n\nA abertura é a única parte pintada, e segue a célula de anime que o João fixou com a referência do estúdio MAPPA. É desenho original em SVG, sem frame do anime. A mão direita vem pela esquerda com o indicador e o médio cruzados, pintada em pele chapada, sombra dura e uma borda de luz quente das brasas. O close dos olhos tem pele malva, a esclera na sombra da pálpebra, uma meia-lua acesa embaixo da íris ciano e mechas brancas e azul-acinzentadas caindo na diagonal. Fora da abertura, a página volta a ser só vazio e tinta.\n\nO movimento tem três verbos. Tinta: traço que se desenha, hachura que varre, respingo que cresce. Gravidade: tudo acelera para o centro, sem quique. Lente: o céu entorta enquanto a câmera cai.",
+    "overview": "O site abre como o Vazio Ilimitado do Gojo: logo depois do nome, um X rasga o vazio para o espaço. Depois o visitante cai em direção a um buraco negro e encontra cada projeto no caminho. O fundo é vazio absoluto. O segundo material é tinta branca, numa linguagem de mangá: réguas de 1.5px, painéis abertos, caixas de legenda que quebram a borda, respingo. Nada brilha como enfeite. Quando a página precisa de profundidade, ela usa o próprio espaço (WebGL, lente gravitacional), não sombra de interface.\n\nO X não tem contorno. Ele é um corte na cortina de riscas, e quem desenha a forma é o céu estrelado que aparece por dentro. A mão e o close dos olhos saíram a pedido do João: a abertura começa direto no X.\n\nO movimento tem três verbos. Tinta: traço que se desenha, hachura que varre, respingo que cresce. Gravidade: tudo acelera para o centro, sem quique. Lente: o céu entorta enquanto a câmera cai.",
     "keyCharacteristics": [
       "Vazio #05050a em tela cheia, tinta branca como segundo material.",
-      "Cor rara e com dono: azul só nos Seis Olhos, laranja só nas brasas do selo, roxo só na iPEX.",
+      "Cor rara e com dono: azul dos Seis Olhos só no anel do Infinito e no foco, roxo só na iPEX.",
       "Serifada condensada em peso pesado para nomes e títulos, Archivo para prosa, mono para rótulos.",
       "Cantos retos e réguas finas. Nenhum raio, nenhuma sombra de interface.",
-      "Abertura pintada como célula de anime: cor chapada, sombra dura, traço escuro."
+      "Abertura em WebGL: um X sem contorno rasga o vazio, gira até virar céu, e a tinta branca inunda e recua."
     ],
     "rules": [
-      { "name": "The Owned Color Rule", "body": "Cada acento tem um dono. Azul é dos Seis Olhos, laranja é das brasas, roxo é da iPEX. Um acento fora do seu dono é bug.", "section": "colors" },
-      { "name": "The Cel Rule", "body": "A abertura é pintada como célula: um tom base chapado, sombra dura e luz de borda. Degradê de aerógrafo só entra como camada de composição por cima (o calor das brasas, o halo da íris), nunca como volume.", "section": "colors" },
+      { "name": "The Owned Color Rule", "body": "Cada acento tem um dono. Azul é dos Seis Olhos (o anel do Infinito e o foco), roxo é da iPEX. Um acento fora do seu dono é bug.", "section": "colors" },
       { "name": "The Real Data Rule", "body": "Mono só para dado real (stack, repositório, registro). Mono como fantasia é proibido.", "section": "typography" },
-      { "name": "The Space-Is-Depth Rule", "body": "Se precisa parecer mais perto ou mais longe, use o espaço ou a ordem dos planos, nunca uma sombra.", "section": "elevation" }
+      { "name": "The Space-Is-Depth Rule", "body": "Se precisa parecer mais perto ou mais longe, use o espaço, nunca uma sombra.", "section": "elevation" }
     ],
     "dos": [
       "Do manter o vazio (#05050a) em tela cheia e usar a tinta branca (#eef0f5) como o segundo material.",
-      "Do dar a cada acento o seu dono: azul só nos Seis Olhos e no foco, laranja só nas brasas do selo, roxo só na iPEX.",
-      "Do pintar a abertura como célula: base chapada, sombra dura, luz de borda e traço escuro com peso variável.",
-      "Do desenhar a mão e os olhos do zero, seguindo a referência do anime sem copiar frame.",
-      "Do manter a prancha parada completa para movimento reduzido, sem JS e sem WebGL."
+      "Do dar a cada acento o seu dono: azul só no anel do Infinito e no foco, roxo só na iPEX.",
+      "Do deixar o X sem contorno: quem desenha o rasgo é o corte na cortina e o céu por dentro.",
+      "Do manter o caminho sem movimento completo: sem abertura, o nome leva direto ao trabalho."
     ],
     "donts": [
       "Don't colocar frame, captura ou traçado do anime no site.",
-      "Don't usar degradê de aerógrafo como volume na pintura nem como enfeite de interface.",
-      "Don't usar sombra, vidro ou brilho como enfeite de interface. O halo da íris é desenho.",
+      "Don't usar degradê, sombra, vidro ou brilho como enfeite de interface.",
+      "Don't pôr aro, contorno ou risco branco no X.",
       "Don't arredondar cantos nem trocar as réguas de tinta por cartões.",
       "Don't mostrar o título do domínio na abertura. A referência é estética, não texto.",
       "Don't deixar o disco de acreção aparecer dentro do X. Ali dentro é só céu."

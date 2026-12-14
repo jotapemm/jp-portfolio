@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { palpebras } from "./olho-forma";
 import { criarMotor, type Quadro } from "./vazio-gl";
 
 /**
- * O fio da página. Lê a rolagem, suaviza, e distribui o progresso:
- * variáveis CSS para a mão e os olhos, as pálpebras no SVG, uniformes para o WebGL.
+ * O fio da página. Lê a rolagem, suaviza, e passa o progresso para o WebGL.
  *
  * Segurar o clique (ou a barra de espaço) toca a abertura sozinha,
  * sem legenda. Um toque curto no espaço continua rolando como sempre.
@@ -55,12 +53,10 @@ export default function Vazio({ modo = "inicio" }: { modo?: Modo }) {
     const inicio = modo === "inicio";
     if (movimento && inicio) raiz.classList.add("vivo");
 
-    const palco = document.querySelector<HTMLElement>(".palco-fixo");
     const trilho = document.querySelector<HTMLElement>(".palco-trilho");
     const trabalho = document.getElementById("trabalho");
     const contato = document.getElementById("contato");
     const anel = anelRef.current;
-    const abrirOlhos = palco && movimento && inicio ? palpebras(palco) : null;
 
     const m = { inicio: 0, fimPalco: 1, quedaIni: 0, quedaFim: 1, horIni: 1e9, horFim: 1e9 + 1 };
     const medir = () => {
@@ -188,41 +184,36 @@ export default function Vazio({ modo = "inicio" }: { modo?: Modo }) {
     const origem = ultimo;
 
     /*
-     * A abertura, em fração do trilho (s):
-     *   0,00–0,26  a poeira vira brasa; a mão sobe pela esquerda, a luz contorna
-     *              os dedos e a pele acende
-     *   0,20–0,30  o painel dos olhos abre da fenda, com os olhos ainda fechados
-     *   0,28–0,46  as pálpebras sobem aos poucos (entreaberto, pausa, arregala)
-     *   0,38–0,50  a íris acende
-     *   0,44–0,56  o X nasce do cruzamento dos dedos
-     *   0,52–0,62  a mão cai, o painel fecha, as brasas apagam
-     *   0,56–0,82  o X gira acelerando e alarga até virar céu
-     *   0,79–0,86  a tinta branca explode
-     *   0,87–1,00  a tinta recua e deixa o espaço; o disco do buraco negro aparece
+     * A abertura, em fração do trilho (s). Começa quando o nome já subiu quase metade:
+     *   0,00–0,21  o X rasga a cortina de riscas a partir do centro e a poeira é puxada
+     *              para o rasgo
+     *   0,21–0,68  o X gira acelerando e alarga até virar céu
+     *   0,62–0,75  a tinta branca explode
+     *   0,77–1,00  a tinta recua e deixa o espaço; o disco do buraco negro aparece
      */
     const montar = (s: number, q: number, y: number, tempo: number): Quadro => {
-      const abreX = saida(trecho(s, 0.44, 0.56));
-      const giro = trecho(s, 0.56, 0.82);
-      const tinta = saida(trecho(s, 0.79, 0.86));
-      const sai = suave(trecho(s, 0.52, 0.62));
+      const abreX = saida(trecho(s, 0, 0.21));
+      const giro = trecho(s, 0.21, 0.68);
+      const tinta = saida(trecho(s, 0.62, 0.75));
+      const sai = suave(trecho(s, 0.14, 0.32));
       return {
         tempo,
         ponteiro: { x: ponteiro.x, y: ponteiro.y, ativo: ponteiro.ativo * (1 - sai) },
-        poeira: inicio ? 1 - suave(trecho(s, 0.5, 0.68)) : 1,
-        puxao: inicio ? suave(trecho(s, 0, 0.6)) * 0.92 : 0,
-        hachura: inicio ? 1 - suave(trecho(s, 0.2, 0.5)) : 1,
-        dissolve: inicio ? suave(trecho(s, 0.1, 0.48)) : 0,
+        poeira: inicio ? 1 - suave(trecho(s, 0.11, 0.43)) : 1,
+        puxao: inicio ? suave(trecho(s, 0, 0.29)) * 0.92 : 0,
+        // a cortina fica inteira enquanto o X gira: sem aro branco, é o corte nela que desenha o X
+        hachura: inicio ? 1 - suave(trecho(s, 0.58, 0.68)) : 1,
+        dissolve: inicio ? suave(trecho(s, 0.5, 0.68)) : 0,
         xComp: inicio ? abreX * 1.9 : 0,
         xLarg:
-          0.006 + 0.02 * suave(trecho(s, 0.48, 0.6)) + 1.6 * Math.pow(trecho(s, 0.64, 0.82), 2.4),
+          0.006 + 0.02 * suave(trecho(s, 0.07, 0.29)) + 1.6 * Math.pow(trecho(s, 0.36, 0.68), 2.4),
         xGiro: -0.12 + 0.3 * abreX + 10 * giro * giro * giro,
         tinta: inicio ? tinta : 0,
-        recua: suave(trecho(s, 0.87, 0.98)),
-        restos: tinta > 0 ? 1 - suave(trecho(s, 0.95, 1)) : 0,
-        espacoTotal: inicio ? trecho(s, 0.8, 0.82) : 0,
+        recua: suave(trecho(s, 0.77, 0.96)),
+        restos: tinta > 0 ? 1 - suave(trecho(s, 0.91, 1)) : 0,
+        espacoTotal: inicio ? trecho(s, 0.64, 0.68) : 0,
         // dentro do X só aparece o céu: os riscos do disco vêm depois que a tinta cobre tudo
-        disco: inicio ? suave(trecho(s, 0.8, 0.9)) : 1,
-        brasa: inicio ? suave(trecho(s, 0, 0.16)) * (1 - suave(trecho(s, 0.5, 0.64))) : 0,
+        disco: inicio ? suave(trecho(s, 0.64, 0.82)) : 1,
         queda: inicio ? q : 0,
         horizonte: inicio ? suave(trecho(y, m.horIni, m.horFim)) : 0,
       };
@@ -264,15 +255,6 @@ export default function Vazio({ modo = "inicio" }: { modo?: Modo }) {
       ponteiro.ativo += (alvo.ativo - ponteiro.ativo) * (1 - Math.exp(-dt * 4));
 
       const s = inicio ? sAtual : 0;
-      if (palco) {
-        por(palco, "--desenho", saida(trecho(s, 0.02, 0.2)));
-        por(palco, "--preenche", suave(trecho(s, 0.12, 0.26)));
-        por(palco, "--sobe", saida(trecho(s, 0, 0.22)));
-        por(palco, "--olhos", suave(trecho(s, 0.2, 0.3)) * (1 - suave(trecho(s, 0.54, 0.62))));
-        por(palco, "--iris", suave(trecho(s, 0.38, 0.5)));
-        por(palco, "--sai", suave(trecho(s, 0.52, 0.62)));
-      }
-      abrirOlhos?.(trecho(s, 0.28, 0.46));
       if (anel) {
         anel.style.transform = `translate3d(${ponteiro.x.toFixed(1)}px, ${ponteiro.y.toFixed(1)}px, 0)`;
         por(anel, "--carga", sAtual);
@@ -295,7 +277,6 @@ export default function Vazio({ modo = "inicio" }: { modo?: Modo }) {
       q.ponteiro.ativo = 0;
       q.espacoTotal = dentro ? 1 : 0;
       q.disco = 1;
-      q.brasa = 0;
       q.poeira = dentro ? 0 : 1;
       q.hachura = dentro ? 0 : 1;
       q.puxao = 0;
