@@ -1,7 +1,5 @@
 import Link from "next/link";
 import Vazio from "@/components/Vazio";
-import Selo from "@/components/Selo";
-import Olhos from "@/components/Olhos";
 import Seta from "@/components/Seta";
 import Prosa from "@/components/Prosa";
 import { MarcaIpex, Orbitas } from "@/components/Ipex";
@@ -151,13 +149,6 @@ export default function Home() {
       <main>
         {/* ---------------------------------------------- O DOMÍNIO */}
         <div className="dominio">
-          <div className="palco-fixo" aria-hidden="true">
-            <div className="fenda">
-              <Olhos />
-            </div>
-            <Selo />
-          </div>
-
           <section className="abertura" aria-labelledby="nome">
             <h1 id="nome" className="nome">
               <span>João Pedro</span> <span>M. Medeiros</span>

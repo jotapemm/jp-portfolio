@@ -13,26 +13,21 @@ Abre em http://localhost:3000.
 
 O site é uma expansão de domínio. Abre com o nome sobre o vazio, e a poeira
 desvia do ponteiro sem nunca encostar nele, que é o Infinito. Rolando, ou
-segurando o mouse ou o espaço, acontece a abertura:
+segurando o mouse ou o espaço, a abertura começa direto no X:
 
-1. a poeira vira brasa e a mão direita sobe pela esquerda, com o indicador e
-   o médio cruzados: primeiro o contorno em luz, depois a mão pintada;
-2. o painel abre num close dos olhos, que abrem aos poucos (entreabertos, uma
-   pausa, arregalados) e acendem em ciano;
-3. um X rasga a tela, gira e vira céu;
-4. a tinta branca inunda a tela e recua para o espaço.
+1. um X rasga a cortina de riscas a partir do centro, sem contorno: o que
+   desenha o X é o céu aparecendo por dentro dele;
+2. a poeira é puxada para o rasgo, e o X gira acelerando até virar céu;
+3. a tinta branca inunda a tela e recua para o espaço.
 
 Daí em diante a página cai em direção a um buraco negro, e os projetos passam
 como painéis de mangá durante a queda. No fim há duas portas: falar comigo ou
 contratar a iPEX.
 
-A mão e os olhos são desenhos originais em SVG, pintados como célula de anime
-(cor chapada, sombra dura, traço escuro), e o X, a tinta e o espaço são WebGL.
-Nenhum frame do anime vai para o site.
+O X, a tinta e o espaço são WebGL. Nenhum frame do anime vai para o site.
 
-Regra: **azul só nos Seis Olhos (íris, anel do Infinito e foco), laranja de
-brasa só durante o selo, roxo só nos dois quadrados da iPEX.** Todo o resto é
-vazio e tinta branca.
+Regra: **azul dos Seis Olhos só no anel do Infinito e no foco, roxo só nos dois
+quadrados da iPEX.** Todo o resto é vazio e tinta branca.
 
 O sistema completo está em [DESIGN.md](DESIGN.md), e o contexto do produto em
 [PRODUCT.md](PRODUCT.md).
@@ -47,10 +42,6 @@ O sistema completo está em [DESIGN.md](DESIGN.md), e o contexto do produto em
 | O estudo de caso do I.V.E. | `app/trabalho/ive/page.tsx` |
 | O tempo de cada etapa da abertura, o segurar, a queda | `components/Vazio.tsx` (o bloco comentado acima de `montar`) |
 | Buraco negro, X, tinta, poeira | `components/vazio-gl.ts` (os shaders) |
-| A mão do selo (pintura) | `components/Selo.tsx` |
-| A mão do selo (a pose, os dedos, o dorso e a manga) | `components/mao-forma.ts` |
-| O painel dos olhos (pele, cabelo, íris) | `components/Olhos.tsx` |
-| As pálpebras e os cílios abrindo | `components/olho-forma.ts` |
 | O logo e as órbitas da iPEX | `components/Ipex.tsx` |
 
 ### O que falta preencher

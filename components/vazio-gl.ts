@@ -8,8 +8,7 @@
  *  2. TELA (resolução cheia): o vazio, a hachura de gravura, o X rasgado
  *     e a mancha de tinta branca, compostos por cima do espaço.
  *  3. POEIRA: pontos que sobem devagar, nunca encostam no ponteiro
- *     (o Infinito) e são puxados pro centro quando o domínio abre. Durante o
- *     selo viram brasa, como no corte do anime; quando o X abre, apagam.
+ *     (o Infinito), são puxados para o rasgo quando o X abre e apagam.
  */
 
 export type Quadro = {
@@ -31,8 +30,6 @@ export type Quadro = {
   horizonte: number;
   /** 0: só o céu (o que se vê por dentro do X); 1: o disco do buraco negro também */
   disco: number;
-  /** 0: poeira branca; 1: brasas e o calor delas no fundo */
-  brasa: number;
 };
 
 export type Motor = {
@@ -76,7 +73,7 @@ varying vec2 vUv;
 ${RUIDO}
 
 // o disco é desenhado em tinta branca, do cinza ao branco do nanquim, sem cor própria:
-// o azul do site é só dos Seis Olhos
+// o azul do site é só do anel do Infinito e do foco
 vec3 paletaDisco(float t){
   vec3 a = vec3(0.10, 0.10, 0.11);
   vec3 b = vec3(0.55, 0.56, 0.58);
@@ -217,7 +214,6 @@ uniform float uRecua;
 uniform float uRestos;
 uniform float uHorizonte;
 uniform float uUsaEspaco;
-uniform float uBrasa;
 varying vec2 vUv;
 ${RUIDO}
 
@@ -240,7 +236,7 @@ float hachura(vec2 frag, vec2 p){
   return linha;
 }
 
-float faixa(vec2 q, float ang, float larg, float comp, float semente, out float borda){
+float faixa(vec2 q, float ang, float larg, float comp, float semente){
   vec2 dir = vec2(cos(ang), sin(ang));
   vec2 nor = vec2(-dir.y, dir.x);
   float ao = dot(q, dir);
@@ -256,10 +252,7 @@ float faixa(vec2 q, float ang, float larg, float comp, float semente, out float 
   float w = base + rasgo * min(base, 0.024);
   float px = 1.5 / min(uRes.x, uRes.y);
   float ponta = smoothstep(comp, comp * 0.9, abs(ao));
-  float dentro = smoothstep(w + px, w - px, abs(tr)) * ponta;
-  float wr = w + 0.0022 + 0.0035 * larg / (larg + 0.05);
-  borda = max(smoothstep(wr + px, wr - px, abs(tr)) * ponta - dentro, 0.0);
-  return dentro;
+  return smoothstep(w + px, w - px, abs(tr)) * ponta;
 }
 
 /*
@@ -330,23 +323,15 @@ void main(){
   // a cortina de riscas verticais vem do vídeo de referência (a cortina vermelha, 0:06–0:08),
   // redesenhada em tinta branca; fraca o bastante para a poeira ler como partícula, não chuva
   if (uHachura > 0.001) col += TINTA * hachura(frag, p) * 0.065 * uHachura;
-  // o calor das brasas por trás da mão, que entra pela esquerda e por baixo
-  if (uBrasa > 0.001){
-    vec2 c = p - vec2(-0.1, -0.24);
-    col += vec3(0.11, 0.032, 0.012) * uBrasa * exp(-dot(c, c * vec2(1.0, 1.6)) * 2.6);
-  }
 
+  // o X é só o rasgo: por dentro, o céu; nenhum aro de tinta em volta
   float m = uEspacoTotal;
-  float aro = 0.0;
   if (uXComp > 0.0001 && uEspacoTotal < 0.999){
-    float b1; float b2;
-    float m1 = faixa(p, uXGiro + 0.62, uXLarg, uXComp, 1.0, b1);
-    float m2 = faixa(p, uXGiro - 0.62, uXLarg, uXComp, 4.0, b2);
+    float m1 = faixa(p, uXGiro + 0.62, uXLarg, uXComp, 1.0);
+    float m2 = faixa(p, uXGiro - 0.62, uXLarg, uXComp, 4.0);
     m = max(m, max(m1, m2));
-    aro = max(b1, b2) * (1.0 - uEspacoTotal);
   }
   if (m > 0.0 && uUsaEspaco > 0.5) col = mix(col, texture2D(uEspaco, vUv).rgb, m);
-  col = mix(col, TINTA, clamp(aro, 0.0, 1.0) * 0.92);
 
   if (uTinta > 0.0001 && uRestos > 0.0001){
     float w = mancha(p, uTinta * 1.9, 2.0);
@@ -368,11 +353,7 @@ uniform vec3 uPonteiro;
 uniform float uPuxao;
 uniform float uVis;
 uniform float uPx;
-uniform float uBrasa;
 varying float vAlfa;
-varying float vTom;
-// o fragmento é mediump: uniforme compartilhado exige a mesma precisão, então a brasa desce como varying
-varying float vBrasa;
 void main(){
   float z = mix(0.2, 1.0, aSemente.z);
   vec2 area = uRes * 1.2;
@@ -402,29 +383,19 @@ void main(){
   vec2 clip = pos / uRes * 2.0 - 1.0;
   gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
   float grande = step(0.985, aSemente.w);
-  gl_PointSize = (1.2 + 2.4 * z * z + grande * 2.6) * uPx * (1.0 + 0.45 * uBrasa);
-  // brasa pisca mais rápido e mais fundo que poeira
-  float pisca = 0.7 + 0.3 * sin(uTempo * (0.7 + aSemente.w * 1.6 + uBrasa * 2.4) + aSemente.x * 50.0);
-  pisca *= 1.0 - uBrasa * 0.35 * step(0.6, fract(aSemente.y * 13.7 + uTempo * 0.21));
-  vAlfa = uVis * (0.18 + 0.62 * z) * pisca * (1.0 + 0.5 * uBrasa);
-  vTom = fract(aSemente.x * 7.31 + aSemente.y * 3.17);
-  vBrasa = uBrasa;
+  gl_PointSize = (1.2 + 2.4 * z * z + grande * 2.6) * uPx;
+  float pisca = 0.7 + 0.3 * sin(uTempo * (0.7 + aSemente.w * 1.6) + aSemente.x * 50.0);
+  vAlfa = uVis * (0.18 + 0.62 * z) * pisca;
 }
 `;
 
 const FS_POEIRA = /* glsl */ `
 precision mediump float;
 varying float vAlfa;
-varying float vTom;
-varying float vBrasa;
 void main(){
   float d = length(gl_PointCoord - 0.5);
   float a = smoothstep(0.5, 0.1, d) * vAlfa;
-  vec3 brasa = mix(vec3(1.0, 0.3, 0.09), vec3(1.0, 0.64, 0.28), vTom);
-  vec3 cor = mix(vec3(0.93, 0.94, 0.96), brasa, vBrasa);
-  // o miolo quente da brasa
-  vec3 miolo = vec3(1.0, 0.86, 0.62) * smoothstep(0.2, 0.0, d) * vAlfa * vBrasa * 0.7;
-  gl_FragColor = vec4(cor * a + miolo, a);
+  gl_FragColor = vec4(vec3(0.93, 0.94, 0.96) * a, a);
 }
 `;
 
@@ -485,9 +456,9 @@ export function criarMotor(
   const uEsp = uniformes(gl, pEspaco, ["uRes", "uTempo", "uQueda", "uDisco"]);
   const uTel = uniformes(gl, pTela, [
     "uEspaco", "uRes", "uTempo", "uPx", "uHachura", "uDissolve", "uXComp", "uXLarg", "uXGiro",
-    "uEspacoTotal", "uTinta", "uRecua", "uRestos", "uHorizonte", "uUsaEspaco", "uBrasa",
+    "uEspacoTotal", "uTinta", "uRecua", "uRestos", "uHorizonte", "uUsaEspaco",
   ]);
-  const uPoe = uniformes(gl, pPoeira, ["uRes", "uTempo", "uPonteiro", "uPuxao", "uVis", "uPx", "uBrasa"]);
+  const uPoe = uniformes(gl, pPoeira, ["uRes", "uTempo", "uPonteiro", "uPuxao", "uVis", "uPx"]);
   const aPosEsp = gl.getAttribLocation(pEspaco, "aPos");
   const aPosTel = gl.getAttribLocation(pTela, "aPos");
   const aSem = gl.getAttribLocation(pPoeira, "aSemente");
@@ -596,7 +567,6 @@ export function criarMotor(
     gl.uniform1f(uTel.uRestos, q.restos);
     gl.uniform1f(uTel.uHorizonte, q.horizonte);
     gl.uniform1f(uTel.uUsaEspaco, usaEspaco ? 1 : 0);
-    gl.uniform1f(uTel.uBrasa, q.brasa);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.disableVertexAttribArray(aPosTel);
 
@@ -613,7 +583,6 @@ export function criarMotor(
       gl.uniform1f(uPoe.uPuxao, q.puxao);
       gl.uniform1f(uPoe.uVis, q.poeira);
       gl.uniform1f(uPoe.uPx, px);
-      gl.uniform1f(uPoe.uBrasa, q.brasa);
       gl.drawArrays(gl.POINTS, 0, total);
       gl.disableVertexAttribArray(aSem);
       gl.disable(gl.BLEND);
